@@ -15,6 +15,17 @@ function redirectTarget(from: unknown): string {
   return typeof from === 'string' && /^\/(?![/\\])\S*$/.test(from) && !from.startsWith('/login') ? from : '/timetable';
 }
 
+/**
+ * Apple 기기(Mac·iPhone·iPad)에서 연 화면인지. Apple 로그인은 Apple 기기에서만 보인다.
+ * iPadOS 13 이상 Safari는 데스크톱 사이트 요청이 기본이라 platform이 'MacIntel'로 나와 Mac과 같이 판별된다.
+ */
+function isAppleDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const uaPlatform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform;
+  if (uaPlatform) return /^(macOS|iOS)$/i.test(uaPlatform);
+  return /Mac|iPhone|iPad|iPod/.test(navigator.platform) || /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+}
+
 interface HelpBoxProps {
   title: string;
   description: string;
@@ -39,7 +50,7 @@ function HelpBox({ title, description, linkLabel }: HelpBoxProps) {
 
 /**
  * 로그인(최신 시안 Figma 2423:12739). 배경은 Figma 메시 그라데이션(ShaderFill)을 같은 수식으로 그린 이미지다.
- * - 카카오·Apple 로그인(Apple 버튼 3669:16226): 서버 authorize → 카카오·Apple 로그인 → 서버 callback →
+ * - 카카오·Apple 로그인(Apple 버튼 3669:16226, Apple 기기에서만 보임): 서버 authorize → 카카오·Apple 로그인 → 서버 callback →
  *   복귀 주소 /login/kakao·/login/apple?code=…(이 화면)에서 교환한다.
  *   가입을 마친 계정 → 원래 경로 또는 /timetable. 가입 전 계정 → /login 위 약관 동의 모달(1453:7505).
  *   실패·취소(?error=…)는 오류 안내 시안이 없어 원래 경로를 유지한 채 /login으로 돌아온다(오류 코드는 콘솔).
@@ -52,6 +63,7 @@ export default function LoginPage() {
   const location = useLocation();
   const callbackProvider = matchWebLoginCallback(location.pathname);
   const [termsOpen, setTermsOpen] = useState(false);
+  const [showAppleLogin] = useState(isAppleDevice);
   const loggedIn = useAppStore((s) => s.session.loggedIn);
 
   // 로그인 복귀를 처리한 뒤 주소에서 일회성 교환 코드를 지운다. 약관 동의 모달은 같은 화면(/login)에 띄운다.
@@ -119,10 +131,12 @@ export default function LoginPage() {
               <Icon name="kakao" size={22} color="#000000" />
               <span className={styles.kakaoLabel}>카카오 로그인</span>
             </button>
-            <button type="button" className={styles.appleButton} onClick={() => handleLogin('apple')}>
-              <Icon name="apple" color="var(--color-gray-0)" />
-              <span className={styles.appleLabel}>Apple 로그인</span>
-            </button>
+            {showAppleLogin && (
+              <button type="button" className={styles.appleButton} onClick={() => handleLogin('apple')}>
+                <Icon name="apple" color="var(--color-gray-0)" />
+                <span className={styles.appleLabel}>Apple 로그인</span>
+              </button>
+            )}
             <p className={clsx('t-body-xs-medium', styles.notice)}>
               로그인하면{' '}
               <TermsLink type="SERVICE" label="이용약관 보기" className={styles.noticeStrong}>
