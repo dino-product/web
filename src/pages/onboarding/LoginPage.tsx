@@ -6,14 +6,10 @@ import type { WebLoginProvider } from '@/api/token';
 import { matchWebLoginCallback, useAppStore } from '@/data/store';
 import { Icon, Logo } from '@/design-system';
 
+import { LOGIN_ERROR_PATH, type LoginErrorState, redirectTarget } from './loginRedirect';
 import styles from './LoginPage.module.css';
 import TermsAgreementDialog from './TermsAgreementDialog';
 import TermsLink from './TermsLink';
-
-/** 로그인 뒤 갈 경로. RequireAuth가 담아 둔 원래 경로(location.state.from, 같은 출처 경로만)가 없으면 타임테이블 */
-function redirectTarget(from: unknown): string {
-  return typeof from === 'string' && /^\/(?![/\\])\S*$/.test(from) && !from.startsWith('/login') ? from : '/timetable';
-}
 
 interface HelpBoxProps {
   title: string;
@@ -42,7 +38,7 @@ function HelpBox({ title, description, linkLabel }: HelpBoxProps) {
  * - 카카오·Apple 로그인(Apple 버튼 3669:16226): 서버 authorize → 카카오·Apple 로그인 → 서버 callback →
  *   복귀 주소 /login/kakao·/login/apple?code=…(이 화면)에서 교환한다.
  *   가입을 마친 계정 → 원래 경로 또는 /timetable. 가입 전 계정 → /login 위 약관 동의 모달(1453:7505).
- *   실패·취소(?error=…)는 오류 안내 시안이 없어 원래 경로를 유지한 채 /login으로 돌아온다(오류 코드는 콘솔).
+ *   실패 → 로그인 실패 화면(/login/error, LoginErrorPage). 취소 → 원래 경로를 유지한 채 /login.
  * - '이용약관'·'개인정보처리방침'은 그 약관 본문(서버 GET /terms의 주소)을 약관 본문 모달(TermsViewerDialog)로 연다.
  * - '프로필 입력 안내 보기'·'소속 없는 계정 안내'는 목적지 시안이 없어 동작하지 않는다.
  * - 이미 로그인한 상태로 들어오면 원래 경로 또는 /timetable로 바로 보낸다.
@@ -68,7 +64,12 @@ export default function LoginPage() {
           navigate(redirectTarget(result.returnTo), { replace: true });
           return;
         }
-        const from = result.status === 'failed' && result.returnTo ? { from: result.returnTo } : null;
+        if (result.status === 'failed') {
+          const state: LoginErrorState = { provider: callbackProvider, reason: result.reason, from: result.returnTo };
+          navigate(LOGIN_ERROR_PATH, { replace: true, state });
+          return;
+        }
+        const from = result.status === 'cancelled' && result.returnTo ? { from: result.returnTo } : null;
         navigate('/login', { replace: true, state: from });
         if (result.status === 'onboarding') setTermsOpen(true);
       });

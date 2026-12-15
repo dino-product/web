@@ -58,7 +58,7 @@ if (result === 'stale') {
 | 액션 | 반환·동작 |
 | --- | --- |
 | `startWebLogin(provider, returnTo)` | `Promise<void>`; `provider`는 `kakao`·`apple`. PKCE를 만들어 이 탭에 두고 서버 `GET /auth/{provider}/authorize`로 이동한다(실패하면 콘솔만) |
-| `completeWebLogin(provider, { code, error })` | `Promise<WebLoginResult>`(`status`: `loggedIn`·`onboarding`·`failed`, `returnTo`); 복귀 주소 `/login/kakao`·`/login/apple`(`WEB_LOGIN_CALLBACK_PATHS`)의 교환 코드를 `POST /auth/{provider}/exchange`로 토큰으로 바꾸고 프로필·소속·데이터를 읽는다. 교환에 성공하면 이 탭의 이전 세션을 로그아웃(서버 Access Token 폐기·refresh token 기기 세션 종료)하고, 교환이 실패하거나 교환하지 않는 실패·취소는 이전 세션을 복원한다. 같은 코드는 한 번만 교환한다 |
+| `completeWebLogin(provider, { code, error })` | `Promise<WebLoginResult>`(`status`: `loggedIn`·`onboarding`·`cancelled`·`failed`, `returnTo`, 실패면 `reason`: `expired`·`provider`·`network`·`unknown`); 복귀 주소 `/login/kakao`·`/login/apple`(`WEB_LOGIN_CALLBACK_PATHS`)의 교환 코드를 `POST /auth/{provider}/exchange`로 토큰으로 바꾸고 프로필·소속·데이터를 읽는다. 교환에 성공하면 이 탭의 이전 세션을 로그아웃(서버 Access Token 폐기·refresh token 기기 세션 종료)하고, 교환이 실패하거나 교환하지 않는 실패·취소는 이전 세션을 복원한다. 같은 코드는 한 번만 교환한다 |
 | `registerProfile`, `createCompany`, `withdrawAccount` | `Promise<boolean>`; 성공 여부로 다음 화면 진행을 결정한다 |
 | `createTask`, `addType` | `Promise<ID \| null>`; 생성 ID 또는 실패. `createTask`는 고른 현장 사진을 장마다 `POST /site-photo-uploads`로 업로드 주소를 받아 저장소에 PUT한 뒤 `sitePhotoIds`로 붙인다(한 장이라도 실패하면 등록하지 않음) |
 | `assignTask` | `Promise<AssignResult>`: `applied` / `stale` / `failed`. 서버 버전을 `expectedVersion`으로 보낸다 |

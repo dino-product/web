@@ -100,12 +100,36 @@ export function matchWebLoginCallback(pathname: string): WebLoginProvider | null
   return entry ? (entry[0] as WebLoginProvider) : null;
 }
 
-/** 웹 로그인 복귀 결과. returnTo는 로그인을 시작할 때 넘긴 경로(시작 정보가 없으면 null) */
-export interface WebLoginResult {
-  /** loggedIn: 로그인 완료, onboarding: 가입 전 계정(약관 동의부터), failed: 실패·취소 */
-  status: 'loggedIn' | 'onboarding' | 'failed';
-  returnTo: string | null;
+/**
+ * 웹 로그인 실패 사유(로그인 실패 화면 문구 기준).
+ * expired: 로그인 확인 값·인증 코드·교환 코드가 무효·만료, provider: 카카오·Apple 서버 통신 실패, network: 서버에 닿지 못함
+ */
+export type WebLoginFailure = 'expired' | 'provider' | 'network' | 'unknown';
+
+/** 서버 AuthErrorCode → 실패 사유. 없는 코드(COMMON-500 등)는 unknown */
+const WEB_LOGIN_FAILURES = new Map<string, WebLoginFailure>([
+  ['AUTH-002', 'expired'],
+  ['AUTH-003', 'expired'],
+  ['AUTH-005', 'expired'],
+  ['AUTH-007', 'expired'],
+  ['AUTH-006', 'provider'],
+  ['AUTH-010', 'provider'],
+]);
+
+/** 사용자가 카카오·Apple 로그인을 취소했을 때 복귀 주소의 error 값 */
+const WEB_LOGIN_CANCELLED = 'AUTH-008';
+
+function webLoginFailure(code: string | null): WebLoginFailure {
+  return WEB_LOGIN_FAILURES.get(code ?? '') ?? 'unknown';
 }
+
+/**
+ * 웹 로그인 복귀 결과. returnTo는 로그인을 시작할 때 넘긴 경로(시작 정보가 없으면 null).
+ * loggedIn: 로그인 완료, onboarding: 가입 전 계정(약관 동의부터), cancelled: 사용자가 취소, failed: 실패(사유 reason)
+ */
+export type WebLoginResult =
+  | { status: 'loggedIn' | 'onboarding' | 'cancelled'; returnTo: string | null }
+  | { status: 'failed'; reason: WebLoginFailure; returnTo: string | null };
 
 /** 배정 변경 결과. 'stale'은 화면을 본 뒤 다른 사람이 작업을 바꿔 서버가 거부한 경우(SCHEDULE-016 '변경된 정보입니다') */
 export type AssignResult = 'applied' | 'stale' | 'failed';
@@ -496,14 +520,19 @@ export const useAppStore = create<AppState>()((set, get) => {
   ): Promise<WebLoginResult> {
     const label = WEB_LOGIN_LABEL[provider];
     const pending = takePendingWebLogin(provider);
-    const failed: WebLoginResult = { status: 'failed', returnTo: pending?.returnTo ?? null };
+    const returnTo = pending?.returnTo ?? null;
+    const failed = (reason: WebLoginFailure): WebLoginResult => ({ status: 'failed', reason, returnTo });
     if (!code || !pending) {
-      // 사용자가 로그인을 취소한 경우(AUTH-008)는 오류로 남기지 않는다.
-      if (code) logError(label, new Error('이 탭에서 시작한 로그인 정보가 없습니다.'));
-      else if (error !== 'AUTH-008') logError(label, new Error(error ?? '복귀 주소에 교환 코드가 없습니다.'));
       // 교환하지 않으므로 앱 시작에서 미룬 이전 세션 복원을 이어서 한다.
       void restoreSession();
-      return failed;
+      if (code) {
+        logError(label, new Error('이 탭에서 시작한 로그인 정보가 없습니다.'));
+        return failed('expired');
+      }
+      // 사용자가 로그인을 취소한 경우는 오류로 남기지 않는다.
+      if (error === WEB_LOGIN_CANCELLED) return { status: 'cancelled', returnTo };
+      logError(label, new Error(error ?? '복귀 주소에 교환 코드가 없습니다.'));
+      return failed(webLoginFailure(error));
     }
     // 교환이 실패하면 이전 세션을 그대로 복원한다. call()은 401을 저장된 토큰 무효로 보고 세션을 지우므로
     // (교환의 AUTH-007은 저장된 토큰과 무관) 교환만 직접 처리한다.
@@ -515,7 +544,8 @@ export const useAppStore = create<AppState>()((set, get) => {
       if (exchangeError instanceof NetworkError) set({ network: 'offline' });
       logError(label, exchangeError);
       void restoreSession();
-      return failed;
+      if (exchangeError instanceof NetworkError) return failed('network');
+      return failed(webLoginFailure(exchangeError instanceof ApiError ? exchangeError.code : null));
     }
     // 교환에 성공하면 이전 세션을 새 로그인으로 바꾼다(앱 시작에서 복원하지 않았다). 이전 기기 세션은 서버에서도 끝낸다.
     if (previous.accessToken || previous.refreshToken) {
@@ -527,7 +557,7 @@ export const useAppStore = create<AppState>()((set, get) => {
     if (!profile) {
       // 화면은 로그아웃 상태로 돌아가므로 저장한 토큰도 지워 새로고침 뒤와 어긋나지 않게 한다.
       resetSession();
-      return failed;
+      return failed(get().network === 'offline' ? 'network' : 'unknown');
     }
     myProfile = profile;
     if (profile.nextStep !== 'COMPLETED') {
@@ -602,7 +632,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       if (webLoginCompletion?.key !== key) {
         const result = finishWebLogin(provider, callback).catch((error: unknown): WebLoginResult => {
           logError(WEB_LOGIN_LABEL[provider], error);
-          return { status: 'failed', returnTo: null };
+          return { status: 'failed', reason: 'unknown', returnTo: null };
         });
         webLoginCompletion = { key, result };
       }

@@ -53,6 +53,7 @@ Figma에 있는 사무실(발주사) 웹 UI를 TypeScript + React로 구현해 U
 | --- | --- | --- | --- |
 | `/` | 마케팅 랜딩(긴 스크롤) | `1946:16500` | onboarding |
 | `/login`, `/login/kakao`, `/login/apple` | 로그인(`/login/kakao`·`/login/apple`은 카카오·Apple 로그인 복귀 주소), 첫 사용자 약관 동의 모달 | `2423:12739`, `1453:7505` | onboarding |
+| `/login/error` | 카카오·Apple 로그인 실패(만료·제공자 통신 실패·네트워크·그 밖). '다시 로그인'·'로그인 화면으로' | 시안 없음(로그인 배경 + DS StateMessage) | onboarding |
 | `/onboarding/profile` | 1 프로필 등록 | `1453:12438`, `1453:12460` | onboarding |
 | `/onboarding/company` | 2 발주사 생성 | `1453:14801` | onboarding |
 | `/onboarding/types` | 3 유형 설정 | `1894:8760` | onboarding |

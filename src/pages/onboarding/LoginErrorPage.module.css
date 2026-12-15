@@ -1,0 +1,28 @@
+/* 로그인 실패 — 시안 없음. 배경·로고 위치·카드 모양은 로그인(LoginPage.module.css, 2423:12739)과 같다. */
+.page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 1080px;
+  overflow: hidden;
+  background: url('./assets/login-background.png') center / 100% 100% no-repeat;
+}
+
+.logo {
+  position: absolute;
+  left: 94px;
+  top: 94px;
+  opacity: 0.8;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 720px;
+  height: 480px;
+  border-radius: 38px;
+  background: var(--color-gray-0);
+}

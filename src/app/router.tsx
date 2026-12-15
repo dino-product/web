@@ -30,6 +30,7 @@ export const router = createBrowserRouter([
           { path: 'apple', element: null },
         ],
       },
+      { path: '/login/error', element: lazyPage(() => import('@/pages/onboarding/LoginErrorPage')) },
       { path: '/onboarding/*', element: lazyPage(() => import('@/pages/onboarding/OnboardingRoutes')) },
     ],
   },
