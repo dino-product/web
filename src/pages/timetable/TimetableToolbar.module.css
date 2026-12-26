@@ -18,7 +18,7 @@
   gap: 12px;
 }
 
-/* 날짜 이동 + 오늘(945:6343, 간격 10). 편집 모드에서도 날짜를 바꿀 수 있어 흐리게 하지 않는다 */
+/* 날짜 이동 + 오늘(51331:20583) */
 .dateGroup {
   display: flex;
   align-items: center;
@@ -35,8 +35,12 @@
   border-radius: 12px;
 }
 
-/* 편집 모드 날짜 이동 채움 Gray100(1038:4720). 회색 화면 위에서도 날짜 상자가 보이게 한다 */
-.dateNavEditing {
+/* 편집 중에도 날짜 이동이 가능하므로 포인터나 키보드로 접근하면 원래 대비로 표시한다. */
+.dateGroupEditing:not(:hover, :focus-within) {
+  opacity: 0.5;
+}
+
+.dateGroupEditing .dateNav {
   background: var(--color-gray-100);
 }
 
@@ -48,16 +52,13 @@
   height: 50px;
 }
 
-/*
- * 18/500 Primary 80%. 날짜마다 숫자 폭이 달라 날짜 이동 상자가 흔들리지 않도록 숫자를 고정 폭(tabular-nums)으로 그린다.
- * 모든 숫자가 가장 넓은 숫자 폭을 쓰므로 어떤 날짜든 같은 너비(126px, 'YYYY.MM.DD (요일)')가 된다.
- * 누르면 날짜 선택 달력(DateCalendar)이 열린다.
- */
+/* 51331:12592 날짜가 바뀌어도 내비게이션 너비를 232px로 유지한다. */
 .dateText {
   flex: none;
   color: var(--color-primary);
   opacity: 0.8;
-  font-variant-numeric: tabular-nums;
+  width: 116px;
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -122,12 +123,11 @@
   color: var(--color-gray-0);
 }
 
-/* 편집 안내 칩 1038:4741 — 높이 40, padding 10/20, Confirmed, radius 48, 16/500 Secondary. 토글과 간격 15 */
+/* 편집 안내 칩 1038:4741 — 높이 40, padding 10/20, Confirmed, radius 48, 16/500 Secondary. 토글과 간격 20 */
 .editHint {
   display: flex;
   align-items: center;
   height: 40px;
-  margin-left: -5px;
   padding: 10px 20px;
   border-radius: 48px;
   background: var(--color-confirmed);

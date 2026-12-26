@@ -16,6 +16,7 @@
 }
 
 .sm {
+  font-weight: 600;
   height: 28px;
   padding: 4px 10px;
   border-radius: 50px;
@@ -37,8 +38,8 @@
 }
 
 .pending {
-  background: var(--color-pending-3);
-  color: var(--color-pending-1);
+  background: var(--color-assigned-bg, var(--color-pending-3));
+  color: var(--color-assigned-text, var(--color-pending-1));
 }
 
 .accepted {
@@ -62,8 +63,8 @@
 }
 
 .delayed {
-  background: var(--color-delayed-2);
-  color: var(--color-delayed-1);
+  background: var(--color-delay-bg, var(--color-delayed-2));
+  color: var(--color-delay-text, var(--color-delayed-1));
 }
 
 /* Component 15 활성화: #4f3bfe 12% (Accepted/2는 14%라 다른 값) */

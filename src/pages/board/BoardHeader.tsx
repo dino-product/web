@@ -1,22 +1,32 @@
 import clsx from 'clsx';
 
+import helpCircle from './assets/help-circle.svg';
+import liveDot from './assets/live-dot.svg';
 import styles from './BoardHeader.module.css';
 
 interface BoardHeaderProps {
-  /** 예: '2026년 10월 13일 (오늘)' */
   dateLabel: string;
+  live: boolean;
 }
 
-/**
- * 진행 보드 머리말(1892:12832): 제목과 날짜.
- * 시안의 '실시간 갱신 중'(560:2859)·'연결 끊김 안내'(560:2862)는 요청에 따라 그리지 않는다.
- * 작업이 저장되면 실시간 연결(src/data/realtime.ts)이 보드를 다시 읽는 동작은 그대로다.
- */
-export default function BoardHeader({ dateLabel }: BoardHeaderProps) {
+/** 51331:27211 — 연결 실패 화면은 BoardPage가 따로 표시한다. */
+export default function BoardHeader({ dateLabel, live }: BoardHeaderProps) {
   return (
     <header className={styles.header}>
       <h1 className={clsx('t-title-s', styles.title)}>진행 보드</h1>
-      <p className={clsx('t-body-m-semibold', styles.date)}>{dateLabel}</p>
+      <div className={styles.meta}>
+        <p className={clsx('t-body-m-semibold', styles.date)}>{dateLabel}</p>
+        {live && (
+          <span className={clsx('t-body-s-medium', styles.live)}>
+            <img src={liveDot} alt="" />
+            <span>실시간 갱신 중</span>
+          </span>
+        )}
+        <span className={clsx('t-body-s-medium', styles.help)}>
+          <img src={helpCircle} alt="" />
+          연결 끊김 안내
+        </span>
+      </div>
     </header>
   );
 }

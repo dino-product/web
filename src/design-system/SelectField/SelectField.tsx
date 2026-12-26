@@ -1,7 +1,8 @@
 import clsx from 'clsx';
 import { type ReactNode, useRef, useState } from 'react';
 
-import { Icon } from '../Icon/Icon';
+import formChevron from '@/assets/icons/form-chevron.svg';
+
 import control from '../internal/control.module.css';
 import { Menu, MenuItem } from '../Menu/Menu';
 import { Popover } from '../Popover/Popover';
@@ -33,7 +34,7 @@ export interface SelectFieldProps<T extends string> {
 }
 
 /**
- * 폼 선택 상자 — 오른쪽 ▼(Polygon 1, #727272). 배정 확인(1325:9675)·작업 취소(785:7932)·총관리자 지정(2008:24428)·
+ * 폼 선택 상자 — 오른쪽 꺾쇠. 배정 확인(1325:9675)·작업 취소(785:7932)·총관리자 지정(2008:24428)·
  * 새 작업 등록(1325:5516)·발주사 정보 업종(650:2840).
  * 값 Gray700(16/500, large는 Gray900), 플레이스홀더 Gray500, 열리면 Secondary 테두리 + 값 Gray900(총관리자 지정 시안).
  * 옵션 패널은 Menu(직원 유형 Drop Down=o 모양)를 트리거 너비로 6px 아래에 띄운다.
@@ -89,9 +90,7 @@ export function SelectField<T extends string>({
         >
           {current ? current.label : placeholder}
         </span>
-        <span className={styles.caret}>
-          <Icon name="caret-down" color="#727272" />
-        </span>
+        <img className={styles.caret} src={formChevron} alt="" />
       </button>
       <Popover open={open && hasOptions} anchorRef={anchorRef} onClose={() => setOpen(false)} matchWidth>
         <Menu role="listbox">

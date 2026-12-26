@@ -1,11 +1,11 @@
-/* 1472:7414 — 제목 (355,32), 카드 (339,170) 1557x741. x는 본문(사이드바 319 오른쪽) 기준으로 옮긴다. */
+/* 1472:7414 — 제목 (355,32), 카드 (339,170) 1557x741. x는 본문(사이드바 300 오른쪽) 기준으로 옮긴다. */
 .page {
   padding-top: 32px;
 }
 
 /* 1472:7440 — Title/S(32/700) Primary, x=355(보드 화면 349와 달리 시안 값 그대로) */
 .title {
-  margin-left: 36px;
+  margin-left: 55px;
   color: var(--color-primary);
 }
 
@@ -15,7 +15,7 @@
  */
 .card {
   height: 742px;
-  margin: 92px 23px 0 19px;
+  margin: 92px 23px 0 38px;
   padding-top: 202px;
   border: 1px solid var(--color-gray-100);
   border-bottom: 0;

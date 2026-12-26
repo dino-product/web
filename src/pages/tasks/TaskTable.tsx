@@ -92,9 +92,7 @@ export function TaskTable({ tasks, page, onPageChange, memberName, typeName, onO
               onClick={clickable ? () => onOpen(task.id) : undefined}
               onKeyDown={clickable ? (event) => onRowKeyDown(event, task) : undefined}
             >
-              <span role="cell" className={styles.cellTitle}>
-                {task.title}
-              </span>
+              <span role="cell">{task.title}</span>
               <span role="cell" className={styles.chips}>
                 {task.status !== 'CANCELED' && <StatusChip status={task.status} />}
                 {task.rejection && <StatusChip status="REJECTED" />}
@@ -119,7 +117,6 @@ export function TaskTable({ tasks, page, onPageChange, memberName, typeName, onO
       </div>
       {tasks.length > PAGE_SIZE && (
         <Pagination
-          className={styles.pagination}
           page={current}
           pageCount={pageCount}
           onChange={onPageChange}

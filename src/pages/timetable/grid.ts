@@ -1,12 +1,12 @@
 /**
- * 타임테이블 격자 치수(Figma 443:1156 기준, 10분 칸만 26 → 38px로 넓힘). 1시간 = 228px(10분 칸 38px x 6), 행 = 111px(블록 110 + 아래선 1).
+ * 타임테이블 격자 치수(51331:13506). 1시간 = 156px(10분 칸 26px x 6), 행 = 111px(블록 110 + 아래선 1).
  * 시간 축은 00:00–24:00(1시간 간격, 24시간 표기)이고 처음에는 오늘이면 현재 시각 1시간 전의 정시, 다른 날이면 시안 첫 칸인 09:00이 왼쪽에 오도록 스크롤한다.
  */
 
-export const HOUR_WIDTH = 228;
-export const TEN_MINUTE_WIDTH = 38;
+export const TEN_MINUTE_WIDTH = 26;
 /** 격자 한 칸(10분) */
 export const CELL_MINUTES = 10;
+export const HOUR_WIDTH = (60 / CELL_MINUTES) * TEN_MINUTE_WIDTH;
 export const AXIS_HOURS = 24;
 export const AXIS_WIDTH = HOUR_WIDTH * AXIS_HOURS;
 export const INITIAL_SCROLL_HOUR = 9;
@@ -34,12 +34,12 @@ export const MINUTES_PER_DAY = 24 * 60;
 
 /** 자정부터 분 → 격자 x(px) */
 export function minutesToX(minutes: number): number {
-  return (minutes / 60) * HOUR_WIDTH;
+  return (minutes / CELL_MINUTES) * TEN_MINUTE_WIDTH;
 }
 
 /** 소요 시간(분) → 블록 너비(px) */
 export function durationToWidth(minutes: number): number {
-  return (minutes / 60) * HOUR_WIDTH;
+  return (minutes / CELL_MINUTES) * TEN_MINUTE_WIDTH;
 }
 
 /**
@@ -47,8 +47,8 @@ export function durationToWidth(minutes: number): number {
  * 하루 범위 안(00:00–23:50)으로 맞춘다.
  */
 export function xToCellMinutes(x: number, mode: 'floor' | 'round'): number {
-  const minutes = (x / HOUR_WIDTH) * 60;
-  const cells = mode === 'floor' ? Math.floor(minutes / CELL_MINUTES) : Math.round(minutes / CELL_MINUTES);
+  const position = x / TEN_MINUTE_WIDTH;
+  const cells = mode === 'floor' ? Math.floor(position) : Math.round(position);
   return Math.min(Math.max(cells * CELL_MINUTES, 0), MINUTES_PER_DAY - CELL_MINUTES);
 }
 

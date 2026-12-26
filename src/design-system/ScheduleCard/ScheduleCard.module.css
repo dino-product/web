@@ -101,7 +101,8 @@
   background: var(--color-secondary);
 }
 
-.accepted .title {
+.accepted .title,
+.completed .title {
   color: var(--color-gray-900);
 }
 
@@ -125,4 +126,115 @@
 
 .inProgress .staff {
   border-color: var(--color-in-progress-3);
+}
+
+.completed {
+  background: var(--color-completed-2);
+}
+
+.completed .bar {
+  background: var(--color-completed-1);
+}
+
+.completed .staff {
+  border-color: var(--color-completed-2);
+}
+
+/* 타임테이블에서 제목만 상태 칩 너비를 비워 두고 시간과 직원 이름은 그 아래까지 쓴다. */
+@container schedule (width > 0) {
+  .content {
+    right: 12px;
+  }
+
+  .title {
+    padding-right: 67px;
+  }
+
+  .time,
+  .staffLabel {
+    text-overflow: ellipsis;
+  }
+}
+
+/* 짧은 일정은 10분 단위 너비를 유지하고 상태와 제목이 겹치지 않도록 한다. */
+@container schedule (width < 182px) {
+  .content,
+  .inProgress .content {
+    left: 14px;
+    right: 6px;
+  }
+
+  .chip {
+    right: 6px;
+  }
+}
+
+@container schedule (width < 130px) {
+  .content {
+    top: 38px;
+    gap: 3px;
+  }
+
+  .title {
+    padding-right: 0;
+    font-size: 16px;
+    line-height: var(--line-height-16);
+  }
+
+  .staff {
+    height: 20px;
+    padding: 0 3px;
+  }
+
+  .staff > :first-child {
+    display: none;
+  }
+
+  .card .chip {
+    top: 6px;
+    height: 26px;
+    left: 14px;
+    right: auto;
+    max-width: calc(100% - 20px);
+    padding: 3px 4px;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: var(--line-height-14);
+  }
+}
+
+@container schedule (width < 78px) {
+  .card .bar {
+    width: 4px;
+  }
+
+  .card .content {
+    left: 7px;
+    right: 3px;
+  }
+
+  .card .chip {
+    left: 7px;
+    max-width: calc(100% - 10px);
+    padding: 2px;
+  }
+}
+
+/* 10분 블록에는 상태만 세로로 표시하고 전체 내용은 블록의 도움말에 둔다. */
+@container schedule (width < 52px) {
+  .content {
+    display: none;
+  }
+
+  .card .chip {
+    top: 50%;
+    left: 5px;
+    width: calc(100% - 6px);
+    max-width: none;
+    height: auto;
+    padding: 6px 0;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    transform: translateY(-50%);
+  }
 }

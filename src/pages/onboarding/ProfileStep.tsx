@@ -58,8 +58,8 @@ export default function ProfileStep() {
       step={1}
       title="프로필 등록"
       subtitle="서비스를 시작하기 위해 기본 정보를 입력해주세요"
-      cardTop={230}
-      introTop={202}
+      cardTop={231}
+      introTop={200.5}
       secondaryLabel="취소"
       onSecondary={handleCancel}
       primaryLabel="다음"

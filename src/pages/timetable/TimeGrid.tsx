@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import {
+  type CSSProperties,
   type DragEvent,
   type PointerEvent as ReactPointerEvent,
   useCallback,
@@ -32,6 +33,7 @@ import {
   minutesToX,
   MINUTES_PER_DAY,
   ROW_HEIGHT,
+  TEN_MINUTE_WIDTH,
   xToCellMinutes,
 } from './grid';
 import ScheduleBlock, { type ResizeEdge } from './ScheduleBlock';
@@ -98,6 +100,13 @@ interface ScrollMetrics {
   scrollWidth: number;
   scrollHeight: number;
 }
+
+// 눈금과 블록의 렌더링·드래그 좌표가 같은 치수를 참조한다.
+const GRID_STYLE = {
+  '--cell-width': `${TEN_MINUTE_WIDTH}px`,
+  '--hour-width': `${HOUR_WIDTH}px`,
+  '--row-height': `${ROW_HEIGHT}px`,
+} as CSSProperties;
 
 const HOURS = Array.from({ length: AXIS_HOURS }, (_, hour) => minutesToHm(hour * 60));
 
@@ -368,8 +377,8 @@ export default function TimeGrid({
   return (
     <div className={clsx(styles.frame, editing && styles.frameEditing)} style={{ width, height: frameHeight }}>
       <div ref={scrollerRef} className={styles.scroller} onScroll={editing ? measure : undefined}>
-        <div className={styles.canvas} style={{ width: driverWidth + AXIS_WIDTH, height: HEADER_HEIGHT + bodyHeight }}>
-          {/* 머리줄 577:3006 — Gray50, 기사 184 + 시간 칸 228 */}
+        <div className={styles.canvas} style={{ ...GRID_STYLE, width: driverWidth + AXIS_WIDTH, height: HEADER_HEIGHT + bodyHeight }}>
+          {/* 머리줄 577:3006 — Gray50, 기사 184 + 시간 칸 156 */}
           <div className={styles.header}>
             <div className={styles.corner}>
               <span className={clsx('t-body-m-medium', styles.headerText)}>기사</span>
@@ -396,11 +405,11 @@ export default function TimeGrid({
               ))}
             </div>
 
-            {/* 시간 칸 443:1300 — 10분 칸 38px(Gray100 선), 1시간 228px(Gray300 선), 행 111px(Gray300 아래선) */}
+            {/* 시간 칸 443:1300 — 10분 칸 26px(Gray100 선), 1시간 156px(Gray300 선), 행 111px(Gray300 아래선) */}
             <div
               ref={lanesRef}
               className={styles.lanes}
-              style={{ height: bodyHeight }}
+              style={{ width: AXIS_WIDTH, height: bodyHeight }}
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
               onDrop={handleDrop}

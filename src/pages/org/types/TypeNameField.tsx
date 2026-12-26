@@ -7,7 +7,7 @@ import styles from './TypeNameField.module.css';
 export interface TypeNameFieldProps {
   value: string;
   onChange: (value: string) => void;
-  /** 오류 문구. 있으면 Warning/1 테두리 + 오류 문구(2008:34201), 없으면 Gray400 도움말 */
+  /** 오류 문구. 있으면 Warning/1 테두리 + 오류 문구(2008:34201), 없으면 Gray700 도움말 */
   error: string | null;
   onSubmit: () => void;
   onCancel: () => void;

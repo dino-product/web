@@ -29,15 +29,15 @@ const TONE: Record<ChipStatus, ChipTone> = {
 };
 
 /** solid 모양이 있는 상태(타임테이블 일정 블록 칩, 옛 Status Chip 449:2590) */
-export type SolidChipStatus = 'PENDING_ACCEPT' | 'ACCEPTED' | 'IN_PROGRESS';
+export type SolidChipStatus = 'PENDING_ACCEPT' | 'ACCEPTED' | 'IN_PROGRESS' | 'COMPLETED';
 
 export interface StatusChipProps {
   status: ChipStatus;
-  /** md: 목록·보드(30px, 16/500) · sm: 작업 상세(28px, 14/500) */
+  /** md: 목록·보드(30px, 16/500) · sm: 작업 상세(28px, 14/600) */
   size?: 'md' | 'sm';
   /**
    * soft(기본): 작업상태 컬러칩 2293:11954 · 작업 상세 컬러 칩 2423:12709
-   * solid: 타임테이블 블록 칩(radius 8) — 배정됨 Pending/2·Pending/1, 작업전 Secondary·흰색, 작업중 InProgress/1·흰색.
+   * solid: 타임테이블 블록 칩(radius 8) — 배정됨 파랑, 작업전 보라, 작업중 주황, 완료 초록.
    *        solid 시안이 없는 상태는 soft로 그린다.
    */
   appearance?: 'soft' | 'solid';
@@ -47,7 +47,10 @@ export interface StatusChipProps {
 /** 작업 상태 칩. 표기는 TASK_STATUS_LABEL(등록·배정됨·작업전·작업중·완료) + 거절·지연 배지. */
 export function StatusChip({ status, size = 'md', appearance = 'soft', className }: StatusChipProps) {
   const label = CHIP_STATUS_LABEL[status];
-  if (appearance === 'solid' && (status === 'PENDING_ACCEPT' || status === 'ACCEPTED' || status === 'IN_PROGRESS')) {
+  if (
+    appearance === 'solid' &&
+    (status === 'PENDING_ACCEPT' || status === 'ACCEPTED' || status === 'IN_PROGRESS' || status === 'COMPLETED')
+  ) {
     return <span className={clsx(styles.solid, styles[status], className)}>{label}</span>;
   }
   return (

@@ -1,4 +1,4 @@
-/* Figma SIde bar 536:2553 — 319 x 1080 기준 좌표를 주석으로 남긴다. 실제 너비는 300(--sidebar-width), 안쪽 너비 254(좌우 23). */
+/* SIde bar (수정본) 51331:43408 — 너비 300, 좌우 여백 16 */
 .sidebar {
   position: relative;
   display: flex;
@@ -6,18 +6,21 @@
   flex-direction: column;
   width: var(--sidebar-width);
   height: 100%;
+  padding: 0 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
   background: var(--color-primary);
   color: var(--color-gray-0);
 }
 
-/* 로고 줄: y=10, 높이 80, padding 24 → 로고 (24,34) */
+/* 로고와 메뉴 아이콘의 왼쪽 끝을 x=28에 맞춘다. */
 .logoRow {
   display: flex;
   flex: none;
   align-items: center;
   height: 80px;
   margin-top: 10px;
-  padding: 24px;
+  padding: 24px 12px;
 }
 
 /* 로고 → 타임테이블. 링크가 로고 크기만 차지하도록 inline-flex */
@@ -31,16 +34,15 @@
   outline-offset: 4px;
 }
 
-/* 검색: (23,110) 254x54, padding 12/14, radius 10, 흰색 9% */
+/* 검색 (16,110) 268×54 */
 .search {
   display: flex;
   flex: none;
   align-items: center;
   gap: 9px;
-  width: 254px;
   height: 54px;
-  margin: 20px 0 0 23px;
-  padding: 12px 14px;
+  margin-top: 20px;
+  padding: 12px;
   border-radius: 10px;
   background: var(--color-white-9);
   cursor: text;
@@ -54,9 +56,9 @@
   outline: none;
   background: transparent;
   color: var(--color-gray-0);
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 700;
+  font-size: 18px;
+  line-height: var(--line-height-18);
+  font-weight: 500;
   -webkit-appearance: none;
   appearance: none;
 }
@@ -70,27 +72,25 @@
   display: none;
 }
 
-/* 메뉴: (23,188) 너비 254, 항목 68px 간격 8 */
+/* 메뉴 (16,188) 268×68, 간격 8 */
 .menu {
   display: flex;
   flex: none;
   flex-direction: column;
   gap: 8px;
-  width: 254px;
-  margin-left: 23px;
 }
 
 .sidebar > .menu {
   margin-top: 24px;
 }
 
-/* 메뉴 항목: padding 20/10, radius 11, 아이콘 28 + 간격 10 + 18/500. 비선택 50% 불투명 */
+/* 메뉴 아이콘 28 + 간격 10 + 18/500. 비선택 50% 불투명 */
 .item {
   display: flex;
   align-items: center;
   gap: 10px;
   height: 68px;
-  padding: 20px 10px;
+  padding: 20px 12px;
   border-radius: 11px;
   color: #f1f1f1;
   font-size: 18px;
@@ -115,33 +115,31 @@
   outline-offset: -2px;
 }
 
-/* 아래쪽 묶음: 구분선(y=786~788) → 10 → 메뉴(y=798) → 8 → 사용자 카드(y=950) → 62 */
+/* 구분선 y=786, 메뉴 y=799, 사용자 카드 y=951 */
 .bottom {
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 8px;
   margin-top: auto;
-  padding-bottom: 62px;
+  padding: 16px 0 61px;
 }
 
 .divider {
   flex: none;
-  width: 254px;
   height: 2px;
-  margin: 0 0 2px 23px;
+  margin: 0 0 3px;
   border: 0;
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* 사용자 카드: 254x68, 양끝 정렬 */
+/* 사용자 카드 268×68 */
 .userCard {
   display: flex;
   flex: none;
   align-items: center;
   justify-content: space-between;
-  width: 254px;
   height: 68px;
-  margin-left: 23px;
 }
 
 .userCardButton {
@@ -158,7 +156,7 @@
   align-items: center;
   gap: 14px;
   min-width: 0;
-  padding-right: 20px;
+  padding-right: 12px;
 }
 
 .userAvatar {
@@ -183,19 +181,45 @@
   color: var(--color-gray-0);
   font-size: 18px;
   line-height: 25px;
-  font-weight: 700;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .userMeta {
-  font-size: 16px;
-  line-height: 22px;
+  font-size: 18px;
+  line-height: var(--line-height-18);
   font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: pre;
+}
+
+/* 여러 발주사에 소속된 사용자의 전환 메뉴(51331:14744) */
+.multiCompany .search {
+  padding-inline: 14px;
+}
+
+.multiCompany .item {
+  padding-inline: 10px;
+}
+
+.multiCompany .item,
+.multiCompany .searchInput {
+  font-size: 20px;
+  line-height: var(--line-height-20);
+}
+
+.multiCompany .itemBottom,
+.multiCompany .searchInput,
+.userCardButton .userName {
+  font-weight: 700;
+}
+
+.userCardButton .userMeta {
+  font-size: 16px;
+  line-height: var(--line-height-16);
 }
 
 .userRole {
@@ -206,8 +230,9 @@
   color: var(--color-white-60);
 }
 
-/* 발주사 전환 팝오버(1921:10962): 사용자 카드 너비, 흰 배경, Gray200 테두리, radius 12, padding 0 6, 간격 2 */
+/* 발주사 전환 팝오버(51331:14796): 사용자 카드 너비, 흰 배경, Gray200 테두리, radius 12, padding 0 6, 간격 2 */
 .switcher {
+  --color-secondary: var(--color-secondary-light);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -223,7 +248,7 @@
   padding: 16px 16px 8px;
   color: var(--color-gray-600);
   font-size: 14px;
-  line-height: 20px;
+  line-height: 21px;
   font-weight: 500;
 }
 

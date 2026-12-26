@@ -87,8 +87,8 @@ export default function TimetableToolbar({
   return (
     <div className={styles.toolbar}>
       <div className={styles.left}>
-        <div className={styles.dateGroup}>
-          <div ref={dateNavRef} className={clsx(styles.dateNav, editing && styles.dateNavEditing)}>
+        <div className={clsx(styles.dateGroup, editing && styles.dateGroupEditing)}>
+          <div ref={dateNavRef} className={styles.dateNav}>
             <button
               type="button"
               className={styles.navButton}

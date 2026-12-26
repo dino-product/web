@@ -3,17 +3,22 @@
   flex: none;
   align-items: center;
   gap: 6px;
-  height: 26px;
+  height: calc(var(--work-badge-font, 15px) + 11px);
   padding: 4px 8px;
   border-radius: 5px;
   background: var(--badge-bg);
   color: var(--badge-fg);
-  font-size: 15px;
+  font-size: var(--work-badge-font, 15px);
   font-weight: 600;
-  /* Figma line-height auto = Pretendard ascent+descent(18px). 지표를 바꾼 글꼴(fonts.css)에서도 같은 높이를 쓴다 */
-  line-height: 18px;
+  line-height: calc(1em + 3px);
   letter-spacing: 0;
   white-space: nowrap;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: inherit;
 }
 
 .dot {

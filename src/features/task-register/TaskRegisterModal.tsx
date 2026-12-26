@@ -31,6 +31,7 @@ import { type CreateTaskResult, useAppStore } from '@/data/store';
 import type { IsoDate, ScheduleConflict, TaskCustomer } from '@/data/types';
 import { ConflictDialog } from '@/pages/timetable/AssignDialogs';
 
+import closeIcon from './assets/close.svg';
 import { DateSelect } from './DateSelect';
 import { OptionSelect } from './OptionSelect';
 import { TaskRegisterDateContext } from './registerDate';
@@ -224,7 +225,16 @@ export default function TaskRegisterModal({ open, onClose, onCreated }: TaskRegi
   return (
     <>
     <Modal open={open && !conflict} onClose={onClose} aria-label="새 작업 등록">
-      <ModalPanel title="새 작업 등록" className={styles.panel} bodyClassName={styles.body}>
+      <ModalPanel
+        title="새 작업 등록"
+        className={styles.panel}
+        bodyClassName={styles.body}
+        headerRight={
+          <button type="button" className={styles.close} aria-label="닫기" onClick={onClose}>
+            <img src={closeIcon} alt="" />
+          </button>
+        }
+      >
         <div className={styles.column}>
           {/* 기본 정보 1325:5513 */}
           <section className={styles.card}>

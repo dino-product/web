@@ -5,6 +5,7 @@ import { ScheduleCard, type SolidChipStatus } from '@/design-system';
 import { formatTimeRange } from '@/lib/format';
 import { TASK_STATUS_LABEL, type Task } from '@/data/types';
 
+import { TEN_MINUTE_WIDTH } from './grid';
 import styles from './ScheduleBlock.module.css';
 
 /** 블록 양 끝 손잡이. start = 왼쪽(시작 시각), end = 오른쪽(종료 시각) */
@@ -29,10 +30,7 @@ interface ScheduleBlockProps {
   onResizeStart?: (edge: ResizeEdge, event: PointerEvent<HTMLSpanElement>) => void;
 }
 
-/**
- * 타임테이블 일정 블록. 배정됨·작업전·작업중은 DS ScheduleCard(443:1651·443:1662·443:1661) 그대로,
- * 완료는 시안이 없어 같은 블록에 Completed 색(배경 Completed/2, 막대·칩 Completed/1)을 입혔다.
- */
+/** 타임테이블 일정 블록. 드래그와 양쪽 시간 조절 손잡이는 카드 너비를 공유한다. */
 export default function ScheduleBlock({
   task,
   registrantName,
@@ -49,7 +47,7 @@ export default function ScheduleBlock({
 }: ScheduleBlockProps) {
   const timeRange = task.startTime && task.durationMinutes != null ? formatTimeRange(task.startTime, task.durationMinutes) : '';
   const staffLabel = `직원 (${registrantName})`;
-  const completed = task.status === 'COMPLETED';
+  const summary = [task.title, TASK_STATUS_LABEL[task.status], timeRange, staffLabel].join(' · ');
 
   return (
     <div
@@ -57,32 +55,18 @@ export default function ScheduleBlock({
       style={{ left, top, width }}
       draggable={draggable}
       data-task-id={task.id}
+      title={width < 2 * TEN_MINUTE_WIDTH ? summary : undefined}
       onClick={onClick}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
     >
-      {completed ? (
-        <>
-          <ScheduleCard
-            status="ACCEPTED"
-            showStatus={false}
-            className={styles.completedCard}
-            width={width}
-            title={task.title}
-            timeRange={timeRange}
-            staffLabel={staffLabel}
-          />
-          <span className={clsx('t-body-xs-medium', styles.completedChip)}>{TASK_STATUS_LABEL.COMPLETED}</span>
-        </>
-      ) : (
-        <ScheduleCard
-          status={task.status as SolidChipStatus}
-          width={width}
-          title={task.title}
-          timeRange={timeRange}
-          staffLabel={staffLabel}
-        />
-      )}
+      <ScheduleCard
+        status={task.status as SolidChipStatus}
+        width={width}
+        title={task.title}
+        timeRange={timeRange}
+        staffLabel={staffLabel}
+      />
       {onResizeStart &&
         (['start', 'end'] as const).map((edge) => (
           <span

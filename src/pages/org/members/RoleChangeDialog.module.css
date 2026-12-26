@@ -37,7 +37,7 @@
 }
 
 .roleLabel {
-  color: var(--color-gray-600);
+  color: var(--color-gray-700);
   font-size: 16px;
   line-height: var(--line-height-16);
   font-weight: 500;
@@ -54,11 +54,11 @@
   color: var(--color-gray-800);
 }
 
-/* 안내 상자: Background/3, padding 16, 16/500 Gray600 */
+/* 안내 상자: Background/3, padding 16, 16/500 Gray700 */
 .info {
   padding: 16px;
   background: var(--color-background-3);
-  color: var(--color-gray-600);
+  color: var(--color-gray-700);
   font-size: 16px;
   line-height: var(--line-height-16);
   font-weight: 500;

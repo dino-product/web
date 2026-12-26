@@ -1,12 +1,12 @@
 /*
- * 알림 상세 1807:6719 · 1834:5562 (사이드바 319 오른쪽)
+ * 알림 상세 1807:6719 · 1834:5562 (사이드바 300 오른쪽)
  * '< 알림함' (339,60) · 삭제 (1767,68) 110x50 · 제목 묶음 (357,128) · 구분선 y=215 (356~1884)
  * 작업 정보 (357,241) 802px · 처리 이력 카드 (1197,242) 680px
  */
 .page {
   position: relative;
   min-height: 100%;
-  padding: 60px 24px 52px 20px;
+  padding: 60px 24px 52px calc(var(--account-inset) - 18px);
   background: var(--color-gray-0);
 }
 

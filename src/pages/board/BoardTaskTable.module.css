@@ -1,6 +1,6 @@
 /*
  * 575:3955 — 머리줄 55 + 행 66(아래 Gray300 1px).
- * 열 시작 x: 상태 42(머리줄)·45(칩), 고객 225, 작업 379, 시간 822(머리줄 821.5), 담당 기사 1375.
+ * 열 시작 x: 상태 42(머리줄)·45(칩), 고객 251, 작업 461, 시간 881, 담당 기사 1151.
  */
 .table {
   display: flex;
@@ -10,7 +10,7 @@
 .head,
 .row {
   display: grid;
-  grid-template-columns: 225px 154px 443px 553px minmax(0, 1fr);
+  grid-template-columns: 251px 210px minmax(420px, 1fr) 270px 396px;
   align-items: start;
 }
 
@@ -64,7 +64,7 @@
   color: #212121;
 }
 
-/* 2043:36008 — 머리줄 아래 80px, 아이콘 42 + 간격 24 + 문구 20/600 Gray500 */
+/* 2043:36008 — 머리줄 아래 80px, 아이콘 40 + 간격 24 + 문구 20/600 Gray500 */
 .empty {
   margin-top: 80px;
 }

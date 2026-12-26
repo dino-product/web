@@ -7,6 +7,7 @@
   /* Brand */
   --color-primary: #1c1b2a; /* Primary */
   --color-secondary: #4f3bfe; /* Secondary */
+  --color-secondary-light: #6452fd; /* 웹UI 수정본의 밝은 Secondary */
   --color-primary-100: #a99fff; /* Primary100 */
 
   /* Gray scale */
@@ -108,4 +109,15 @@
   --design-width: 1920px;
   --design-height: 1080px;
   --sidebar-width: 300px;
+  /* 웹UI 수정본의 본문 시작점. 계정·알림 프레임은 357px, 업무 화면은 349px이다. */
+  --page-inset: calc(349px - var(--sidebar-width));
+  --account-inset: calc(357px - var(--sidebar-width));
+}
+
+/* 웹UI 수정본의 상태 색은 앱 본문에만 적용한다. 랜딩 시연과 상세 모달은 원래 팔레트를 쓴다. */
+.app-layout {
+  --color-assigned-text: #175cc4;
+  --color-assigned-bg: #e3effd;
+  --color-delay-text: #c62828;
+  --color-delay-bg: #fde8e8;
 }

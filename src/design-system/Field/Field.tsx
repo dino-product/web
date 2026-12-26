@@ -10,7 +10,7 @@ import styles from './Field.module.css';
  * - title: 20/500 Gray900, 간격 12 — 승인 거절 '거절 사유 (선택)'
  * - profile: 20/500 Gray700, 간격 8 — 마이페이지 이름·연락처(463:5655)
  * - large: 20/500 Gray900 80% 불투명, 간격 8 — 발주사 정보(650:2840)
- * - caption: 14/500 Gray600 + 오른쪽 hint 12/500 Gray500, 간격 12 — 온보딩 프로필 등록(1453:12440)
+ * - caption: 16/500 Gray600 + 오른쪽 hint 14 Gray500, 간격 12 — 온보딩(51331:33016·33057)
  */
 export type FieldLabelStyle = 'default' | 'modal' | 'title' | 'profile' | 'large' | 'caption';
 

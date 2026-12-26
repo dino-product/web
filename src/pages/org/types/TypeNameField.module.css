@@ -1,4 +1,4 @@
-/* Figma 1924:15042 — 너비 187, 입력(49) + 간격 6 + 도움말(20) */
+/* Figma 1924:15042 — 너비 187, 입력(49) + 간격 6 + 도움말(21) */
 .field {
   display: flex;
   flex-direction: column;
@@ -26,9 +26,10 @@
   border-color: var(--color-warning-1);
 }
 
-/* 도움말 Caption/M/Medium Gray400 */
+/* 51331:31285 */
 .message {
-  color: var(--color-gray-400);
+  color: var(--color-gray-700);
+  line-height: 21px;
   white-space: nowrap;
 }
 

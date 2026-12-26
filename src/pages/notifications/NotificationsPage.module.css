@@ -1,7 +1,7 @@
 /* 알림창 1921:9287 — 제목 (357,32), 필터 (1688,35), 목록 (357,124) 너비 1539 */
 .page {
   min-height: 100%;
-  padding: 32px 24px 52px 38px;
+  padding: 32px 24px 52px var(--account-inset);
   background: var(--color-gray-0);
 }
 

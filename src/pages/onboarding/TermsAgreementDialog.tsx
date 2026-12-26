@@ -65,6 +65,7 @@ export default function TermsAgreementDialog({ open, onClose, onAgree }: TermsAg
       headerGap={16}
       bodyGap={16}
       showClose
+      className={styles.dialog}
       width={519}
       actions={
         <Button variant="accent" fullWidth disabled={!requiredChecked} onClick={() => onAgree(checked.marketing)}>

@@ -16,3 +16,35 @@
   opacity: 0.8;
   white-space: nowrap;
 }
+
+.meta {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.live,
+.help {
+  display: inline-flex;
+  align-items: center;
+}
+
+.live {
+  gap: 10px;
+  color: var(--color-gray-700);
+}
+
+.live span {
+  opacity: 0.8;
+}
+
+.help {
+  gap: 6px;
+  margin-left: auto;
+  color: #817f95;
+}
+
+.help img {
+  margin: 1.1px;
+  opacity: 0.6;
+}

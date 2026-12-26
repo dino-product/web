@@ -33,7 +33,7 @@ export default function BoardTaskTable({ tasks }: BoardTaskTableProps) {
         <StateMessage
           variant="list"
           className={styles.empty}
-          icon={<Icon name="file-text" color="var(--color-gray-500)" />}
+          icon={<Icon name="document-text" size={40} color="var(--color-gray-400)" />}
           title="등록된 작업이 없습니다"
         />
       ) : (

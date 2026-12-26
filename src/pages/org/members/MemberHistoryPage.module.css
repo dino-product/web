@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  padding: 32px 24px 0 30px;
+  padding: 32px 24px 0 var(--page-inset);
 }
 
 /* 상단 경로 1551:9025: 18/500, '기사 관리' Gray500 · '／' '작업이력' Gray600, 간격 6 */
@@ -169,7 +169,10 @@
 }
 
 /* 상태 칩 (406,23) */
-.row > .chip {
+.row > /* 51331:31099 이력의 완료 배지는 보라색이다. */
+.chip {
+  --color-completed-1: var(--color-secondary-light);
+  --color-completed-2: var(--color-confirmed);
   top: 23px;
   left: 406px;
 }

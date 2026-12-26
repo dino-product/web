@@ -11,6 +11,7 @@ export interface ScheduleCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
    * - PENDING_ACCEPT(배정됨): Pending/3 배경, Gray500 막대 9px, 직원 칩 Gray300 테두리 (443:1651)
    * - ACCEPTED(작업전): Confirmed 배경, Secondary 막대 9px, 직원 칩 Primary100 테두리 (443:1662)
    * - IN_PROGRESS(작업중): InProgress/2 배경, InProgress/1 막대 8px, 직원 칩 InProgress/3 테두리 (Schedule Card 443:1661)
+   * - COMPLETED(완료): Completed/2 배경, Completed/1 막대와 상태 칩
    */
   status: SolidChipStatus;
   /** 작업명(20/500). 넘치면 말줄임 */
@@ -29,6 +30,7 @@ const TONE_CLASS: Record<SolidChipStatus, string> = {
   PENDING_ACCEPT: styles.pending,
   ACCEPTED: styles.accepted,
   IN_PROGRESS: styles.inProgress,
+  COMPLETED: styles.completed,
 };
 
 /**

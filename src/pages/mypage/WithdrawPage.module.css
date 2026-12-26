@@ -1,7 +1,7 @@
 /* 계정 탈퇴 921:3702 · 1230:5227 · 1325:8866 — 배경 Background/3, 제목 (357,32), 카드 (357,111) 1534px */
 .page {
   min-height: 100%;
-  padding: 32px 24px 52px 38px;
+  padding: 32px 24px 52px var(--account-inset);
   background: var(--color-background-3);
 }
 
@@ -131,6 +131,11 @@
   height: 48px;
   border-radius: 12px;
   background: var(--color-gray-100);
+}
+
+.roleChip[data-role='OWNER'] {
+  background: var(--color-accepted-2);
+  color: var(--color-secondary-light);
 }
 
 .solutionSection {

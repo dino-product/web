@@ -47,6 +47,7 @@ export default function BoardPage() {
 
 function BoardContent() {
   const date = today();
+  const hasCompany = useAppStore((s) => Boolean(s.session.currentCompanyId));
   useBoardSync(date);
   const summary = useBoardSummary(date);
   const tasks = useTasksByDate(date);
@@ -54,16 +55,14 @@ function BoardContent() {
 
   const rows = useMemo(() => (tab === 'ALL' ? tasks : tasks.filter((task) => task.status === tab)), [tasks, tab]);
 
-  // 목록 없음 시안(2043:35796)은 탭 건수를 표시하지 않는다.
-  const showCounts = summary.total > 0;
   const tabs: UnderlineTab<BoardTab>[] = BOARD_TABS.map(({ key, text }, index) => {
     // 560:2848: 활성 탭은 라벨·건수 간격 2(DS 기본 6).
     // 셋째~다섯째 탭(Component 15~17)은 47px 탭 인스턴스(y=0)라 DS tall 탭으로 그린다(라벨 1px 위).
     const count = key === 'ALL' ? summary.total : summary.byStatus[key];
     return {
       key,
-      label: key === tab && showCounts ? <span className={styles.activeTabLabel}>{text}</span> : text,
-      count: showCounts ? count : undefined,
+      label: key === tab ? <span className={styles.activeTabLabel}>{text}</span> : text,
+      count,
       tall: index >= 2,
     };
   });
@@ -71,7 +70,7 @@ function BoardContent() {
   return (
     <div className={styles.page}>
       <div className={styles.overview}>
-        <BoardHeader dateLabel={formatBoardDate(date)} />
+        <BoardHeader dateLabel={formatBoardDate(date)} live={hasCompany} />
         <BoardSummaryCards summary={summary} />
       </div>
       <section className={styles.status} aria-labelledby="board-status-title">
@@ -79,7 +78,14 @@ function BoardContent() {
           <h2 id="board-status-title" className={clsx('t-body-xl-bold', styles.statusTitle)}>
             작업 상태
           </h2>
-          <UnderlineTabs tabs={tabs} value={tab} onChange={setTab} aria-label="작업 상태" />
+          <UnderlineTabs
+            className={styles.tabs}
+            tabWidth="auto"
+            tabs={tabs}
+            value={tab}
+            onChange={setTab}
+            aria-label="작업 상태"
+          />
         </div>
         <BoardTaskTable tasks={rows} />
       </section>

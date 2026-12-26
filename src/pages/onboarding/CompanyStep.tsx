@@ -67,7 +67,7 @@ export default function CompanyStep() {
       }
     >
       <div className={fieldStyles.fieldGroup}>
-        <Field label="발주사 명" hint="필수 항목" labelStyle="caption" htmlFor="onboarding-company-name">
+        <Field label="발주사 명" hint={<span className="t-caption-m-medium">필수 항목</span>} labelStyle="caption" htmlFor="onboarding-company-name">
           <TextField
             ref={nameRef}
             id="onboarding-company-name"
@@ -79,10 +79,10 @@ export default function CompanyStep() {
             autoComplete="organization"
           />
         </Field>
-        <p className={clsx('t-caption-s-medium', fieldStyles.hint)}>법인명 또는 사업장명을 정확히 입력하세요</p>
+        <p className={fieldStyles.hint}>법인명 또는 사업장명을 정확히 입력하세요</p>
       </div>
       <div className={fieldStyles.fieldGroup}>
-        <Field label="업종" hint="필수 항목" labelStyle="caption" htmlFor={INDUSTRY_SELECT_ID}>
+        <Field label="업종" hint={<span className="t-caption-m-medium">필수 항목</span>} labelStyle="caption" htmlFor={INDUSTRY_SELECT_ID}>
           <SelectField
             id={INDUSTRY_SELECT_ID}
             appearance="modal"
@@ -93,7 +93,7 @@ export default function CompanyStep() {
             placeholder="건설"
           />
         </Field>
-        <p className={clsx('t-caption-s-medium', fieldStyles.hint)}>주요 사업 분야를 선택하세요</p>
+        <p className={fieldStyles.hint}>주요 사업 분야를 선택하세요</p>
       </div>
     </OnboardingStep>
   );

@@ -22,9 +22,9 @@
 
 .hint {
   color: var(--color-gray-500);
-  font-size: 12px;
-  line-height: 17px;
-  font-weight: 500;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -73,6 +73,6 @@
 
 .caption .label {
   color: var(--color-gray-600);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 16px;
+  line-height: var(--line-height-16);
 }

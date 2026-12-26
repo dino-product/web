@@ -19,8 +19,8 @@ export interface UnderlineTabsProps<K extends string> {
   tabs: UnderlineTab<K>[];
   value: K;
   onChange: (key: K) => void;
-  /** 탭 너비(px). 기본 128 — 조직 설정 4탭 512px, 진행 보드 5탭 640px */
-  tabWidth?: number;
+  /** 탭 너비(px). 기본 128. 진행 보드는 글자와 건수에 맞게 auto */
+  tabWidth?: number | 'auto';
   className?: string;
   'aria-label'?: string;
 }

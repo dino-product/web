@@ -13,10 +13,10 @@
   white-space: nowrap;
 }
 
-/* 배정됨 — 타임테이블 블록(443:1651): Pending/2 배경, Pending/1 글자 */
+/* 타임테이블 배정됨 칩도 목록과 같은 파란색을 쓴다. */
 .PENDING_ACCEPT {
-  background: var(--color-pending-2);
-  color: var(--color-pending-1);
+  background: var(--color-assigned-bg, var(--color-pending-2));
+  color: var(--color-assigned-text, var(--color-pending-1));
 }
 
 /* 작업전 ← Confirmed(확정) */
@@ -28,5 +28,10 @@
 /* 작업중 ← In Progress */
 .IN_PROGRESS {
   background: var(--color-in-progress-1);
+  color: var(--color-gray-0);
+}
+
+.COMPLETED {
+  background: var(--color-completed-1);
   color: var(--color-gray-0);
 }

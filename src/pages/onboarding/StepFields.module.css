@@ -12,7 +12,7 @@
 
 /*
  * 업종 선택(1453:14836): 높이 52, Gray200 1px, radius 12. '건설'(Medium 18)은 상자 기준 x=20,
- * ▼(Polygon 1, 18×11 상자)는 x=338 — 테두리 1px을 빼면 왼쪽 여백 19, 오른쪽 여백 23
+ * 테두리 1px을 빼면 왼쪽 여백 19, 오른쪽 여백 23
  */
 .select.select {
   height: 52px;
@@ -35,6 +35,9 @@
 }
 
 .hint {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
   color: var(--color-gray-500);
   white-space: nowrap;
 }

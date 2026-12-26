@@ -1,5 +1,5 @@
 /*
- * 새 작업 등록 1282:8589 — ModalPanel(1337x929) 본문 1282:8598: 가로 배치 간격 24, padding 30.
+ * 새 작업 등록 51331:16011 — ModalPanel(1337x935) 본문 1282:8598: 가로 배치 간격 24, padding 30.
  * 왼쪽 열 614(기본 정보 376 + 24 + 고객 정보 396), 오른쪽 열 639x811(요금 184 + 24 + 사진 402, 아래 끝에 버튼).
  */
 .body {
@@ -7,9 +7,17 @@
   gap: 24px;
 }
 
-/* 높이 929(홀수)를 Modal이 가운데 두면 y=75.5가 된다. 시안처럼 y=75에 오도록 아래 1px을 더한다 */
+/* 높이 935(홀수)를 Modal이 가운데 두면 y=72.5가 된다. 시안처럼 y=72에 오도록 아래 1px을 더한다 */
 .panel {
   margin-bottom: 1px;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
 }
 
 .column {

@@ -22,7 +22,11 @@
   color: var(--color-gray-500);
 }
 
-/* ▼ Polygon 1: 18x11 상자 안 13x8 삼각형(위 3px) */
+.roleType .placeholder {
+  color: var(--color-gray-700);
+}
+
+/* 업종과 총관리자 선택은 선형 꺾쇠, 역할 변경은 기존 삼각형 */
 .caret {
   display: flex;
   flex: none;
@@ -33,7 +37,7 @@
 .owner .caret {
   width: 18px;
   height: 11px;
-  padding-top: 3px;
+  align-items: center;
 }
 
 /* 역할 변경 Polygon 1: 14x8 상자(보이는 삼각형 10x6) Gray500 */

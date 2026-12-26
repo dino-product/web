@@ -11,12 +11,16 @@
   position: absolute;
   top: 16px;
   left: 16px;
+  max-width: 125px;
 }
 
 .assignee {
   position: absolute;
   top: 16px;
   right: 16px;
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--color-gray-600);
   font-size: 14px;
   line-height: 20px;
@@ -47,9 +51,8 @@
   align-items: center;
   gap: 6px;
   color: var(--color-gray-600);
-  font-size: 13px;
+  font-size: var(--work-meta-font, 13px);
   font-weight: 500;
-  /* line-height auto(15px) */
-  line-height: 15px;
+  line-height: var(--work-meta-line-height, 15px);
   white-space: nowrap;
 }

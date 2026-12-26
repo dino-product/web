@@ -8,9 +8,9 @@ import styles from './WaitingSection.module.css';
 
 /**
  * 대기함 잔여·거절 작업(450:2651의 2293:11933). 등록 상태 작업(거절 포함)을 등록 오래된 순으로 보여 준다.
- * 한 쪽 4줄: 시안 450:2651이 4줄을 그리고 1080px 화면 안에 표(5줄)까지 들어가는 배치다.
+ * 수정본 51331:22069는 한 쪽에 3줄을 표시한다.
  */
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 3;
 
 interface WaitingSectionProps {
   tasks: Task[];
@@ -22,10 +22,10 @@ interface WaitingSectionProps {
 
 function BoxTitle() {
   return (
-    <div className={styles.titleGroup}>
+    <h2 className={`t-body-m-semibold ${styles.title}`}>
       <Icon name="box-fill" size={28} color="var(--color-primary)" />
-      <h2 className={`t-body-m-semibold ${styles.title}`}>대기함 잔여 · 거절 작업</h2>
-    </div>
+      대기함 잔여 · 거절 작업
+    </h2>
   );
 }
 
@@ -46,11 +46,9 @@ export function WaitingSection({ tasks, page, onPageChange, memberName, onAssign
     // 1771:7266 — 대기함이 비면 제목 줄만 있는 73px 상자(페이지네이션 없음)
     return (
       <section className={styles.section} aria-label="대기함 잔여 · 거절 작업">
-        <div className={clsx(styles.box, styles.boxEmpty)}>
-          <div className={styles.emptyHeader}>
-            <BoxTitle />
-            <p className={`t-body-m-semibold ${styles.emptyText}`}>대기함이 비었어요</p>
-          </div>
+        <div className={styles.header}>
+          <BoxTitle />
+          <p className={clsx('t-body-m-semibold', styles.summary, styles.empty)}>대기함이 비었어요</p>
         </div>
       </section>
     );
@@ -63,14 +61,17 @@ export function WaitingSection({ tasks, page, onPageChange, memberName, onAssign
 
   return (
     <section className={styles.section} aria-label="대기함 잔여 · 거절 작업">
-      <div className={styles.box}>
-        <div className={styles.header}>
+      <details open className={styles.box}>
+        <summary className={styles.header}>
           <BoxTitle />
-          <div className={styles.counts}>
-            <span className={`t-body-s-medium ${styles.count}`}>등록 {tasks.length - rejectedCount}건</span>
-            <span className={`t-body-s-medium ${styles.count} ${styles.countRejected}`}>거절 {rejectedCount}건</span>
-          </div>
-        </div>
+          <span className={clsx('t-body-m-semibold', styles.summary)}>
+            대기 {tasks.length - rejectedCount}건 · 거절 {rejectedCount}건
+          </span>
+          <span className={clsx('t-body-s-medium', styles.counts)}>
+            <span className={styles.count}>등록 {tasks.length - rejectedCount}건</span>
+            <span className={clsx(styles.count, styles.countRejected)}>거절 {rejectedCount}건</span>
+          </span>
+        </summary>
         <div className={styles.content}>
           <div className={`t-body-xs-medium ${styles.columns}`} aria-hidden>
             <span className={styles.colTitle}>작업명</span>
@@ -82,9 +83,7 @@ export function WaitingSection({ tasks, page, onPageChange, memberName, onAssign
             {rows.map((task) => (
               <li key={task.id} className={styles.row}>
                 <div className={`t-body-s-medium ${styles.cells}`}>
-                  <span className={styles.cellTitle}>
-                    {task.title}
-                  </span>
+                  <span className={styles.cellTitle}>{task.title}</span>
                   <span className={styles.chips}>
                     <StatusChip status="REGISTERED" />
                     {task.rejection && <StatusChip status="REJECTED" />}
@@ -101,15 +100,16 @@ export function WaitingSection({ tasks, page, onPageChange, memberName, onAssign
             ))}
           </ul>
         </div>
-      </div>
-      {tasks.length > PAGE_SIZE && (
-        <Pagination
-          page={current}
-          pageCount={pageCount}
-          onChange={onPageChange}
-          summary={`${tasks.length}건 중 ${rows.length}건 표시`}
-        />
-      )}
+        {tasks.length > PAGE_SIZE && (
+          <Pagination
+            className={styles.pagination}
+            page={current}
+            pageCount={pageCount}
+            onChange={onPageChange}
+            summary={`${tasks.length}건 중 ${rows.length}건 표시`}
+          />
+        )}
+      </details>
     </section>
   );
 }

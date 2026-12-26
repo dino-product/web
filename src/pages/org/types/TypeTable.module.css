@@ -19,7 +19,7 @@
 .headerColor {
   position: absolute;
   top: 17px;
-  color: var(--color-gray-600);
+  color: var(--color-gray-700);
   white-space: nowrap;
 }
 
@@ -62,9 +62,9 @@
   white-space: nowrap;
 }
 
-/* 비활성 행 2008:35266 — 이름 Gray600 */
+/* 비활성 행 51331:31451 */
 .inactiveName {
-  color: var(--color-gray-600);
+  color: var(--color-gray-700);
 }
 
 /* 2008:26950 — '수정하기'(121x43) + 간격 12 + ⋮ 20, 오른쪽 36·위 17 */
@@ -123,7 +123,7 @@
   height: 76px;
 }
 
-/* 1924:15139 — (36,24) 아이콘 28 + 간격 10 + 18/500 Gray500 */
+/* 1924:15139 — (36,24) 아이콘 28 + 간격 10 + 18/500 Gray700 */
 .addButton {
   position: absolute;
   top: 24px;
@@ -131,7 +131,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--color-gray-500);
+  color: var(--color-gray-700);
   white-space: nowrap;
 }
 

@@ -1,4 +1,11 @@
 /* 대기함 패널 443:1194 — 295x836, Primary, radius 20. 캔버스가 높아져 격자 행이 늘면 그만큼 길어진다(--grid-extra-height). */
+.panel,
+.dragGhost {
+  --work-badge-font: 16px;
+  --work-meta-font: 14px;
+  --work-meta-line-height: 17px;
+}
+
 .panel {
   position: relative;
   flex: none;
@@ -114,19 +121,17 @@
   left: 33px;
 }
 
-/* 1834:7355 — (25,80) 40 너비, 건수 → 4 → 세로 '대기함' */
+/* 51331:13509 — 건수와 가로로 쓴 대기함 라벨 */
 .collapsedInfo {
   position: absolute;
   top: 80px;
-  left: 25px;
+  inset-inline: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  width: 40px;
 }
 
-/* 건수 20/500 흰색 50%, 가운데 */
 .collapsedCount {
   width: 100%;
   color: var(--color-gray-0);
@@ -134,13 +139,9 @@
   opacity: 0.5;
 }
 
-/* '대기함' 22/700(줄 높이 120%) 흰색 60%, 한 줄에 한 글자 */
 .collapsedLabel {
-  width: 21px;
   color: var(--color-white-60);
-  font-size: 22px;
-  line-height: 26px;
-  font-weight: 700;
-  text-align: center;
-  white-space: pre-line;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
 }

@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { type ReactNode, useRef, useState } from 'react';
 
+import formChevron from '@/assets/icons/form-chevron.svg';
 import { Icon, Popover } from '@/design-system';
 
 import styles from './ListSelect.module.css';
@@ -12,7 +13,7 @@ export interface ListSelectOption<T extends string> {
 
 /**
  * 조직 설정의 선택 상자. 옵션 목록이 DS Menu(48px·18px)와 다른 시안이라 지역 컴포넌트로 둔다(DS 보완 필요).
- * - industry: 발주사 정보 업종 — 트리거 650:2840(1447x59, 바깥 Gray300, 글자 x=16, ▼ 오른쪽 24), 목록 1951:17646
+ * - industry: 발주사 정보 업종 — 트리거 650:2840(1447x59, 바깥 Gray300, 글자 x=16, 꺾쇠 오른쪽 24), 목록 1951:17646
  * - owner: 총관리자 지정 직원 선택 — 트리거 2008:24436(값이 있거나 열리면 Secondary 테두리), 목록 1921:10948
  * - roleType: 역할 변경 직원/기사 유형 — 트리거 2008:31026(Gray200 테두리, 값 Gray800, ▼ 14x8 Gray500).
  *   열린 목록 시안이 없어 같은 모달의 owner 목록 모양을 쓴다.
@@ -66,7 +67,7 @@ export function ListSelect<T extends string>({
           {variant === 'roleType' ? (
             <Icon name="caret-down" size={10} color="var(--color-gray-500)" />
           ) : (
-            <Icon name="caret-down" color="#727272" />
+            <img src={formChevron} alt="" />
           )}
         </span>
       </button>

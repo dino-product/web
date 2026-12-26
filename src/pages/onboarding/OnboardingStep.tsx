@@ -11,13 +11,11 @@ export interface OnboardingStepProps {
   step: 1 | 2 | 3;
   title: string;
   subtitle: string;
-  /** 부제 굵기 — 프로필 등록·발주사 생성 Medium, 유형 설정 SemiBold */
-  subtitleWeight?: 'medium' | 'semibold';
-  /** 부제 아래 설명(유형 설정 14/400 Gray600) */
+  /** 부제 아래 설명(유형 설정 16/400 Gray600) */
   description?: ReactNode;
-  /** 큰 카드(1026×619) 위쪽 좌표(1080 높이 기준). 프로필·발주사 230, 유형 설정 231 */
+  /** 큰 카드(1026×619) 위쪽 좌표(1080 높이 기준). 프로필·유형 설정 231, 발주사 230 */
   cardTop: number;
-  /** 왼쪽 블록(배지·제목) 위쪽 좌표(카드 기준). 프로필 202, 발주사 131, 유형 설정 130 */
+  /** 왼쪽 블록(배지·제목) 위쪽 좌표(카드 기준). 프로필 200.5, 발주사 131, 유형 설정 130 */
   introTop: number;
   /** 왼쪽 아래 일러스트(카드 기준 절대 배치) */
   illustration?: ReactNode;
@@ -38,7 +36,7 @@ export interface OnboardingStepProps {
 }
 
 /**
- * 온보딩 단계 화면 공통 틀(Figma 1453:12438·1453:14801·1894:8760).
+ * 온보딩 단계 화면 공통 틀(Figma 51331:33016·33057·33098).
  * 회색 바탕(#000 40% — 흰 바탕 위) 가운데 큰 카드(Background/3, radius 20)에
  * 왼쪽 단계 배지·제목, 오른쪽 흰 폼 카드(460×511, radius 18, 그림자)와 아래 버튼 줄을 그린다.
  */
@@ -46,7 +44,6 @@ export function OnboardingStep({
   step,
   title,
   subtitle,
-  subtitleWeight = 'medium',
   description,
   cardTop,
   introTop,
@@ -77,16 +74,9 @@ export function OnboardingStep({
               <h1 id={titleId} className={clsx('t-title-m', styles.title)}>
                 {title}
               </h1>
-              <p
-                className={clsx(
-                  subtitleWeight === 'semibold' ? 't-body-s-semibold' : 't-body-s-medium',
-                  styles.subtitle,
-                )}
-              >
-                {subtitle}
-              </p>
+              <p className={clsx('t-body-m-medium', styles.subtitle)}>{subtitle}</p>
             </div>
-            {description && <p className={styles.description}>{description}</p>}
+            {description && <p className={clsx('t-body-xs-regular', styles.description)}>{description}</p>}
           </div>
         </div>
 

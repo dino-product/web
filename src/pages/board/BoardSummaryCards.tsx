@@ -1,27 +1,28 @@
 import clsx from 'clsx';
 
 import type { BoardSummary } from '@/data/selectors';
+import { TASK_STATUS_LABEL } from '@/data/types';
 
 import styles from './BoardSummaryCards.module.css';
 
-type SummaryKey = 'total' | 'inProgress' | 'delayed' | 'completed';
-
-/** 575:3298 — 총 작업(어두운 카드)·진행중·지연·완료. 집계 정의는 getBoardSummary(docs/data-layer.md §5) */
-const CARDS: { key: SummaryKey; label: string; dark?: boolean }[] = [
-  { key: 'total', label: '총 작업', dark: true },
-  { key: 'inProgress', label: '진행중' },
-  { key: 'delayed', label: '지연' },
-  { key: 'completed', label: '완료' },
-];
-
+/** 51331:27218 — 작업중은 같은 이름의 탭에 표시하는 건수를 쓴다. */
 export default function BoardSummaryCards({ summary }: { summary: BoardSummary }) {
+  const cards = [
+    { label: '총 작업', count: summary.total, tone: styles.total },
+    { label: TASK_STATUS_LABEL.IN_PROGRESS, count: summary.byStatus.IN_PROGRESS },
+    { label: '지연', count: summary.delayed, tone: summary.delayed > 0 && styles.delayed },
+    { label: TASK_STATUS_LABEL.COMPLETED, count: summary.completed },
+  ];
+
   return (
     <ul className={styles.cards}>
-      {CARDS.map((card) => (
-        <li key={card.key} className={clsx(styles.card, card.dark && styles.dark)}>
-          <span className={styles.label}>{card.label}</span>
-          <span className={styles.count}>{summary[card.key]}</span>
-          <span className={clsx('t-body-l-bold', styles.unit)}>건</span>
+      {cards.map(({ label, count, tone }) => (
+        <li key={label} className={clsx(styles.card, tone)}>
+          <span className={styles.label}>{label}</span>
+          <span className={styles.value}>
+            <span className={styles.count}>{count}</span>
+            <span className="t-body-l-bold">건</span>
+          </span>
         </li>
       ))}
     </ul>

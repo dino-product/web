@@ -3,6 +3,7 @@ import { type MouseEvent, useRef, useState } from 'react';
 
 import { Avatar } from '../Avatar/Avatar';
 import { Icon } from '../Icon/Icon';
+import { IconButton } from '../IconButton/IconButton';
 import type { IconName } from '../Icon/icons';
 import { Logo } from '../Logo/Logo';
 import { Popover } from '../Popover/Popover';
@@ -44,11 +45,11 @@ export interface SidebarProps {
   onNavigate: (href: string) => void;
   /** 그리지 않을 메뉴(권한이 없는 메뉴, 예: 직원의 '조직 설정') */
   hiddenMenus?: readonly SidebarMenuKey[];
-  /** 사용자 카드 이름(18/700 흰색) */
+  /** 사용자 카드 이름 */
   userName: string;
-  /** 현재 발주사에서의 역할 표기(16/500 Primary100). 예: '총 관리자' */
+  /** 현재 발주사에서의 역할 표기. 예: '총 관리자' */
   roleLabel: string;
-  /** 현재 발주사 이름(16/500 흰색 60%) */
+  /** 현재 발주사 이름 */
   companyName: string;
   /** 소속 발주사 목록. 2곳 이상이면 사용자 카드가 발주사 전환 팝오버를 연다 */
   companies: SidebarCompanyItem[];
@@ -62,9 +63,7 @@ export interface SidebarProps {
 }
 
 /**
- * Figma `SIde bar` 536:2553(활성 메뉴별 6변형) · 소속 발주사 2곳 이상 1921:10813/1921:11040.
- * 300px, Primary 배경. 로고(24,34) · 검색(23,110 254x54) · 메뉴(23,188, 68px 간격 8) ·
- * 아래쪽: 구분선 2px(흰색 12%) → 10 → 알림함·마이페이지 → 8 → 사용자 카드 68px → 아래 여백 62.
+ * Figma SIde bar (수정본) 51331:43407 · 소속 발주사 2곳 이상 51331:14744.
  */
 export function Sidebar({
   active,
@@ -133,7 +132,7 @@ export function Sidebar({
   );
 
   return (
-    <aside className={clsx(styles.sidebar, className)}>
+    <aside className={clsx(styles.sidebar, multiCompany && styles.multiCompany, className)}>
       <div className={styles.logoRow}>
         {/* 로고는 타임테이블로 보낸다(메뉴와 같은 클릭 처리) */}
         <a
@@ -181,7 +180,16 @@ export function Sidebar({
               <Icon name="selector" size={30} color="var(--color-support-sidebar-icon)" />
             </button>
           ) : (
-            userInfo
+            <>
+              {userInfo}
+              <IconButton
+                icon="logout"
+                label="로그아웃"
+                size={32}
+                color="var(--color-support-sidebar-icon)"
+                onClick={onLogout}
+              />
+            </>
           )}
         </div>
       </div>

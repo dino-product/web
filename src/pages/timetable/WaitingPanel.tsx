@@ -156,8 +156,8 @@ export default function WaitingPanel({
           onClick={onToggleCollapsed}
         />
         <div className={styles.collapsedInfo}>
-          <span className={clsx('t-body-m-medium', styles.collapsedCount)}>{tasks.length}</span>
-          <span className={styles.collapsedLabel}>{'대\n기\n함'}</span>
+          <span className={clsx('t-body-s-bold', styles.collapsedCount)}>{tasks.length}건</span>
+          <span className={styles.collapsedLabel}>대기함</span>
         </div>
       </aside>
     );

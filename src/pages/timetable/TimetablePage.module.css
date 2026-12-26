@@ -1,10 +1,11 @@
 /*
- * 443:1156 — 본문(사이드바 319 오른쪽, 1601px). 제목 (349,32), 툴바 y=103, 격자·대기함 y=175, 오른쪽 여백 24.
+ * 443:1156 — 본문(사이드바 300 오른쪽, 1620px). 제목 (349,32), 툴바 y=103, 격자·대기함 y=175, 오른쪽 여백 24.
  * 본문 너비 1547 = 격자 1212 + 40 + 대기함 295(접힘: 1417 + 40 + 90).
  */
 .page {
+  --color-secondary: var(--color-secondary-light);
   min-height: 100%;
-  padding: 32px 24px 0 30px;
+  padding: 32px 24px 0 var(--page-inset);
   background: var(--color-gray-0);
 }
 

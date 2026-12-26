@@ -12,6 +12,10 @@
   justify-content: space-between;
 }
 
+.toolbar [role='tab'][aria-selected='false'] {
+  color: var(--color-gray-700);
+}
+
 .search {
   width: 701px;
 }
@@ -21,13 +25,13 @@
   margin-top: 22px;
 }
 
-/* 머리줄 1951:22495: 55px, Gray50, radius 14, 16/500 Gray600 (y=17) */
+/* 머리줄 1951:22495: 55px, Gray50, radius 14, 16/500 Gray700 (y=17) */
 .head {
   position: relative;
   height: 55px;
   border-radius: 14px;
   background: var(--color-gray-50);
-  color: var(--color-gray-600);
+  color: var(--color-gray-700);
   font-size: 16px;
   line-height: var(--line-height-16);
   font-weight: 500;
@@ -59,18 +63,22 @@
 .name {
   left: 36px;
   top: 25px;
+  max-width: 148px;
   display: flex;
   align-items: flex-end;
   gap: 16px;
 }
 
 .nameText {
+  overflow: hidden;
   color: var(--color-gray-800);
+  text-overflow: ellipsis;
 }
 
 /* fa-solid:crown 20x16을 24 상자 안 (2,2)에 */
 .crown {
   display: flex;
+  flex: none;
   justify-content: center;
   width: 24px;
   height: 24px;
@@ -127,7 +135,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--color-gray-500);
+  color: var(--color-gray-700);
   font-size: 18px;
   line-height: var(--line-height-18);
   font-weight: 500;

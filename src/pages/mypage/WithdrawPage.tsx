@@ -103,7 +103,9 @@ function WithdrawBlocked({
                 {memberships.map((membership) => (
                   <li key={membership.companyId} className={styles.companyRow}>
                     <span className="t-body-s-medium">{membership.companyName}</span>
-                    <span className={`t-body-s-medium ${styles.roleChip}`}>{COMPANY_ROLE_LABEL[membership.role]}</span>
+                    <span className={`t-body-s-medium ${styles.roleChip}`} data-role={membership.role}>
+                      {COMPANY_ROLE_LABEL[membership.role]}
+                    </span>
                   </li>
                 ))}
               </ul>

@@ -34,7 +34,7 @@ function HelpBox({ title, description, linkLabel }: HelpBoxProps) {
 }
 
 /**
- * 로그인(최신 시안 Figma 2423:12739). 배경은 Figma 메시 그라데이션(ShaderFill)을 같은 수식으로 그린 이미지다.
+ * 로그인(최신 시안 Figma 51331:15426). 배경은 Figma 메시 그라데이션(ShaderFill)을 같은 수식으로 그린 이미지다.
  * - 카카오·Apple 로그인(Apple 버튼 3669:16226): 서버 authorize → 카카오·Apple 로그인 → 서버 callback →
  *   복귀 주소 /login/kakao·/login/apple?code=…(이 화면)에서 교환한다.
  *   가입을 마친 계정 → 원래 경로 또는 /timetable. 가입 전 계정 → /login 위 약관 동의 모달(1453:7505).
@@ -113,7 +113,7 @@ export default function LoginPage() {
             <h1 id="login-title" className={clsx('t-title-m', styles.title)}>
               로그인
             </h1>
-            <p className={clsx('t-body-m-medium', styles.subtitle)}>카카오 계정으로 간편하게 시작하세요.</p>
+            <p className={clsx('t-body-m-medium', styles.subtitle)}>소셜 계정으로 간편하게 시작하세요.</p>
           </div>
           <div className={styles.kakaoBlock}>
             <button type="button" className={styles.kakaoButton} onClick={() => handleLogin('kakao')}>
@@ -141,7 +141,7 @@ export default function LoginPage() {
         <div className={styles.helpList}>
           <HelpBox
             title="처음 이용하시나요?"
-            description="카카오 로그인 후 이름 · 연락처를 입력하면 바로 시작할 수 있습니다."
+            description="소셜 로그인 후 이름 · 연락처를 입력하면 바로 시작할 수 있습니다."
             linkLabel="프로필 입력 안내 보기"
           />
           <HelpBox

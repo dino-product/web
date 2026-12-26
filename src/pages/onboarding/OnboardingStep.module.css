@@ -74,13 +74,8 @@
   color: var(--color-gray-700);
 }
 
-/* 유형 설정 설명: Regular 14, 줄 20, Gray600 */
 .description {
   color: var(--color-gray-600);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: var(--line-height-14);
-  letter-spacing: var(--letter-spacing-base);
 }
 
 /* Frame 2147239361: 460×511 at (504,54), radius 18, 그림자 0 2 18 rgba(159,155,190,0.2) */
@@ -105,6 +100,11 @@
   flex-direction: column;
   gap: 24px;
   width: 380px;
+}
+
+/* 두 필드의 오류가 함께 표시되어도 약관과 제출 버튼 사이의 여백을 확보한다. */
+.formBody:has([role='alert']) {
+  gap: 16px;
 }
 
 /* Frame 2147239387: 오른쪽 40, 위 419, 간격 16 */

@@ -1,3 +1,7 @@
+.dialog {
+  --color-secondary: var(--color-secondary-light);
+}
+
 /* Frame 2147239354(1453:14364): 간격 24 */
 .body {
   display: flex;

@@ -5,26 +5,34 @@
   gap: 8px;
 }
 
-/* Frame 2147239532(1921:10543): 간격 12 */
 .list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 .label {
-  color: var(--color-gray-600);
+  margin-bottom: 6px;
+  color: var(--color-gray-900);
 }
 
-/* 유형 상자: Gray50, 높이 91, radius 12, 글은 왼쪽 24·세로 가운데, 제목·예시 간격 4 */
 .typeBox {
   display: flex;
   align-items: center;
+  gap: 14px;
   height: 91px;
-  padding-left: 24px;
-  overflow: hidden;
+}
+
+.typeBox:not(:last-child) {
+  box-shadow: inset 0 -1px var(--color-gray-200);
+}
+
+.typeIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  background: var(--color-gray-50);
+  background: var(--color-background-2);
 }
 
 .typeText {
@@ -44,15 +52,18 @@
 }
 
 .note {
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 400;
   color: var(--color-gray-500);
   white-space: nowrap;
 }
 
-/* 미리보기 카드(1921:10096 = 에셋 프레임 2122:11843): 209×129 at (198,377), 흰색, radius 11.935. 글자 자간 0 */
+/* 미리보기 카드(1921:10096 = 에셋 프레임 2122:11843): 209×129 at (198,387), 흰색, radius 11.935. 글자 자간 0 */
 .preview {
   position: absolute;
   left: 198px;
-  top: 377px;
+  top: 387px;
   width: 209px;
   height: 129px;
   overflow: hidden;
@@ -120,11 +131,11 @@
   background: var(--color-background-2);
 }
 
-/* 보라색 작업자 아바타 일러스트(1921:10461): 187.746×169 at (24,365) */
+/* 보라색 작업자 아바타 일러스트(1921:10461): 187.746×169 at (24,375) */
 .worker {
   position: absolute;
   left: 24px;
-  top: 365px;
+  top: 375px;
   width: 187.746px;
   height: 169px;
   object-fit: cover;

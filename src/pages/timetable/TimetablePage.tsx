@@ -228,7 +228,7 @@ export default function TimetablePage() {
   return (
     <TaskRegisterDateContext.Provider value={date}>
       <div className={clsx(styles.page, editing && !offline && styles.pageEditing)}>
-        <h1 className={clsx('t-title-s', styles.title, editing && !offline && styles.titleDimmed)}>타임 테이블</h1>
+        <h1 className={clsx('t-title-s', styles.title, editing && !offline && styles.titleDimmed)}>타임테이블</h1>
 
         {offline ? (
           <TimetableOffline onRegister={() => setRegisterOpen(true)} />

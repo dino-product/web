@@ -37,7 +37,7 @@ export function WorkTypeBadge({ name, color, className }: WorkTypeBadgeProps) {
   return (
     <span className={clsx(styles.badge, className)} style={style}>
       <span className={styles.dot} aria-hidden />
-      {name}
+      <span className={styles.name}>{name}</span>
     </span>
   );
 }

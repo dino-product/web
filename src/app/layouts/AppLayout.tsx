@@ -72,7 +72,7 @@ export default function AppLayout() {
   }, [logout, navigate]);
 
   return (
-    <div style={{ display: 'flex', height: 'var(--app-height)' }}>
+    <div className="app-layout" style={{ display: 'flex', height: 'var(--app-height)' }}>
       <Sidebar
         active={activeMenu(location.pathname)}
         hrefs={MENU_HREF}

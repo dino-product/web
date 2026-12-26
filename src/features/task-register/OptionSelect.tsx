@@ -1,7 +1,8 @@
 import clsx from 'clsx';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 
-import { Icon, Menu, MenuItem, Popover, type PopoverPlacement } from '@/design-system';
+import formChevron from '@/assets/icons/form-chevron.svg';
+import { Menu, MenuItem, Popover, type PopoverPlacement } from '@/design-system';
 import { canvasScale } from '@/lib/canvas';
 
 import styles from './OptionSelect.module.css';
@@ -114,9 +115,7 @@ export function OptionSelect<T extends string>({
         onClick={toggle}
       >
         <span className={clsx(styles.value, !current && styles.placeholder)}>{current ? current.label : placeholder}</span>
-        <span className={styles.caret}>
-          <Icon name="caret-down" color="#727272" />
-        </span>
+        <img className={styles.caret} src={formChevron} alt="" />
       </button>
       <Popover
         open={open}

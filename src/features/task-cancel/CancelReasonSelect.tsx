@@ -1,7 +1,8 @@
 import clsx from 'clsx';
 import { useRef, useState } from 'react';
 
-import { Icon, Popover } from '@/design-system';
+import formChevron from '@/assets/icons/form-chevron.svg';
+import { Popover } from '@/design-system';
 import { CANCEL_REASONS } from '@/data/constants';
 
 import styles from './CancelReasonSelect.module.css';
@@ -37,9 +38,7 @@ export function CancelReasonSelect({ value, onChange, id }: CancelReasonSelectPr
         <span className={clsx(styles.value, !value && styles.placeholder)}>
           {value ?? '고객 요청 / 기사 사정 / 중복 등록 / 기타'}
         </span>
-        <span className={clsx(styles.caret, open && styles.caretOpen)}>
-          <Icon name="caret-down" color="#727272" />
-        </span>
+        <img className={clsx(styles.caret, open && styles.caretOpen)} src={formChevron} alt="" />
       </button>
       <Popover open={open} anchorRef={anchorRef} onClose={() => setOpen(false)} offset={4} matchWidth>
         <div role="listbox" aria-label="취소 사유" className={styles.panel}>
