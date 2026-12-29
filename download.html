@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>앱 다운로드 | Orbit</title>
+  <link rel="icon" type="image/svg+xml" href="./src/assets/logo/orbit-mark.svg">
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/fonts.css">
+  <link rel="stylesheet" href="./src/styles/typography.css">
+  <link rel="stylesheet" href="./signup.css">
+</head>
+<body class="download">
+  <main>
+    <img class="logo" src="./src/assets/logo/orbit-mark.svg" width="256" height="256" alt="">
+    <h1 class="t-body-xxl-bold">Orbit 앱 다운로드</h1>
+    <p class="t-body-xs-medium">휴대폰에 맞는 앱을 선택해 주세요.</p>
+
+    <script>
+      const ua = navigator.userAgent;
+      const apple = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const platform = /Android/i.test(ua) ? 'android' : apple ? 'ios' : '';
+      if (platform) {
+        const target = new URL('./download-' + platform + '.html', location.href);
+        target.search = location.search;
+        target.hash = location.hash;
+        location.replace(target);
+      }
+    </script>
+    <div class="downloads">
+      <a class="action t-body-xs-semibold" href="./download-ios.html">
+        <img src="./src/assets/icons/apple.svg" alt="" width="24" height="24">
+        Apple (iOS) 다운로드
+        <img src="./src/assets/icons/download.svg" alt="" width="20" height="20">
+      </a>
+      <a class="action android t-body-xs-semibold" href="./download-android.html">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M1 18a11 11 0 0 1 22 0H1Zm6.5-5.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2Zm9 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2Z"/>
+          <path d="m5 4 3 5m11-5-3 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        Android 다운로드
+        <img src="./src/assets/icons/download.svg" alt="" width="20" height="20">
+      </a>
+    </div>
+    <details class="t-caption-m-medium">
+      <summary class="t-body-xs-semibold">설치 방법</summary>
+      <ol>
+        <li>iPhone은 Apple, 갤럭시 등 안드로이드 기기는 Android를 선택하세요.</li>
+        <li>다운로드 버튼을 누르고 화면 안내에 따라 설치하세요.</li>
+        <li>Orbit 앱을 열고 로그인하세요.</li>
+      </ol>
+      <p>설치가 되지 않으면 사내 담당자에게 문의해 주세요.</p>
+    </details>
+  </main>
+  <footer class="t-caption-m-medium">© Orbit</footer>
+</body>
+</html>

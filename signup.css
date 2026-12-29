@@ -1,0 +1,108 @@
+
+* { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  min-height: var(--app-height, 100%);
+  margin: 0;
+  padding: 32px 16px;
+  display: grid;
+  place-content: center;
+  grid-template-columns: minmax(0, 460px);
+  gap: 28px;
+  background: var(--color-background-2) url("./src/pages/onboarding/assets/login-background.png") center / 100% 100% no-repeat;
+  color: var(--color-primary);
+  font-family: var(--font-family-base);
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+main {
+  padding: 44px 40px 40px;
+  background: var(--color-gray-0);
+  border-radius: 32px;
+  box-shadow: 0 2px 18px #9f9bbe33;
+}
+.logo { display: block; margin: auto; width: 112px; height: auto; filter: drop-shadow(0 6px 12px #4f3bfe1a); }
+h1 { margin: 20px 0 10px; }
+p { margin: 0; color: var(--color-gray-700); }
+.action {
+  width: 100%;
+  border: none;
+  font-family: inherit;
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  align-items: center;
+  margin-top: 40px;
+  padding: 8px;
+  border-radius: 55px;
+  background: var(--color-primary);
+  color: var(--color-gray-0);
+  text-decoration: none;
+}
+a.action:hover, a.action:active { background: var(--color-secondary); }
+.action:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 4px; }
+footer { color: var(--color-gray-800); }
+@media (max-width: 480px) {
+  main { padding: 40px 24px 28px; }
+  .logo { width: 96px; }
+  .action { margin-top: 32px; }
+}
+@media (max-height: 480px) {
+  body { padding-block: 12px; gap: 12px; }
+  main { padding-block: 16px; }
+  .logo { width: 60px; }
+  h1 { margin: 16px 0 6px; }
+  .action { margin-top: 20px; }
+}
+
+.download main { padding-top: 36px; }
+.downloads { display: grid; gap: 12px; margin-top: 28px; }
+.download .action {
+  grid-template-columns: 24px 1fr 24px;
+  min-height: 54px;
+  padding: 10px 18px;
+  margin: 0;
+  border-radius: 12px;
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+.download .action img { filter: brightness(0) invert(1); }
+.download .action.android { background: var(--color-secondary); }
+summary:focus-visible { outline: 2px solid var(--color-secondary); }
+details {
+  margin-top: 24px;
+  padding: 0 18px;
+  border-radius: 16px;
+  background: var(--color-background-3);
+  text-align: left;
+}
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: url('./src/assets/icons/chevron-down.svg'); height: 24px; }
+details[open] summary::after { transform: rotate(180deg); }
+ol { margin: 0; padding-left: 18px; line-height: 1.7; }
+details p { padding: 12px 0 18px; }
+@media (max-width: 480px) {
+  .download main { padding: 32px 20px 24px; border-radius: 26px; }
+  .download h1 { margin: 16px 0 6px; }
+  details { margin-top: 20px; }
+}
+@media (max-height: 600px) {
+  .download main { padding-block: 20px; }
+  .download .logo { width: 64px; }
+  .downloads, details { margin-top: 14px; }
+}
+@media (max-height: 480px) and (min-width: 520px) {
+  .download main { padding-block: 14px; }
+  .download .logo { width: 44px; }
+  .download h1 { margin: 6px 0 2px; }
+  .downloads, details { margin-top: 10px; }
+  summary { padding-block: 10px; }
+}
