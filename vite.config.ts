@@ -6,6 +6,11 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   return {
     plugins: [react()],
+    build: {
+      rollupOptions: {
+        input: ['index.html', 'signup.html', 'download.html', 'download-ios.html', 'download-android.html'],
+      },
+    },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
