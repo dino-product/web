@@ -111,12 +111,12 @@ Figma에서 line-height가 `auto`인 글자(작업 유형 배지 15px, 대기함
 
 | variant | 크기 | 내용 |
 | --- | --- | --- |
-| `lockup`(기본) | 125×32 | 마크(28, radius 8, y=2) + 'Orbit' 워드마크(x=38) |
+| `lockup`(기본) | 125×32 | 앱 아이콘(28×28, y=2) + 'Orbit' 워드마크(x=38) |
 | `wordmark` | 84×25 | 'Orbit' 글자 외곽만(32px) |
 | `hero` | 323×94 | 로그인 화면 'Orbit'(KIMM_Bold 123.6px, 가운데 정렬 400×124 상자 안) |
-| `mark` | 28×28 | 둥근 사각형 마크 |
+| `mark` | 28×28 | [Orbit 앱 아이콘](https://www.figma.com/design/oFFIUc3S6E94f5tE0qXFjN/Design.v0?node-id=51520-24404) 원본은 256×256 |
 
-- `height`로 비율 유지 확대·축소, `color` 기본 `currentColor`. KIMM_Bold 글꼴은 쓰지 않고 외곽선 SVG만 씁니다.
+- `height`로 비율을 유지하며 크기를 조절합니다. `color`는 워드마크에만 적용되며 기본값은 `currentColor`입니다. 앱 아이콘은 원본의 그라데이션을 유지합니다.
 - 로그인 `Frame 2`의 'Orbit'은 Figma 레이어 글꼴이 Gmarket Sans로 표시되지만 내보낸 외곽선이 사이드바 워드마크와 같아 `lockup`을 그대로 씁니다.
 - `Logo 시안` 프레임(1699:8636·1699:8641·2293:9796)은 어느 화면에도 쓰이지 않아 넣지 않았습니다.
 
@@ -592,7 +592,7 @@ Popover props: `open`, `anchorRef`, `onClose`, `placement`(`bottom-start` 기본
 | `wifi-off-circle` | 68×68 | 다색 | icon_wifi_off(네트워크 실패) | 1699:8545 |
 | `x-circle-fill` | 30×30 | #F00013 | ep:circle-close-filled(계정 탈퇴 불가) | 1230:5188 |
 
-로고 SVG는 `src/assets/logo/`(`orbit-lockup.svg`, `orbit-wordmark.svg`, `orbit-wordmark-hero.svg`, `orbit-mark.svg`)에 있고 `Logo`로만 씁니다.
+React 화면에서는 `Logo`가 `src/assets/logo/`의 앱 아이콘(`orbit-mark.svg`)과 워드마크(`orbit-wordmark.svg`, `orbit-wordmark-hero.svg`)를 조합합니다. 파비콘과 정적 HTML은 같은 `orbit-mark.svg`를 직접 사용합니다.
 
 ## 7. DS에 없는 것(섹션에서 구현)
 

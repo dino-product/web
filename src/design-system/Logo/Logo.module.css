@@ -4,7 +4,8 @@
   line-height: 0;
 }
 
-.logo > svg {
+.logo > img {
+  align-self: center;
   display: block;
   flex: none;
 }
